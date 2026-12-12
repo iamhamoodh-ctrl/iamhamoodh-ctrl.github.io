@@ -50,6 +50,19 @@ body{background:var(--bg)}body.night{--bg:#101624;--o:#659dff;color:white;color-
 .pixel strong{padding:12px 18px;border:1px solid #98beff;background:linear-gradient(140deg,#124eea,#08266e);box-shadow:0 5px 18px #14337438}
 .pixel strong:after{top:3px;right:6px;border:1px solid #0a55ae}
 @media(max-width:760px){.pixel strong{padding:10px 14px}.pixel img{width:52px}}
+.wa{display:inline-flex;align-items:center;justify-content:center;background:#087b4d;color:white!important;border-radius:99px;gap:8px;transition:background .2s,transform .2s}
+.wa:hover{background:#04693e;transform:translateY(-2px)}
+footer .grid a.wide{padding:12px 19px;font-size:17px;font-weight:bold}
+.wa.quick{position:fixed;right:136px;bottom:12px;z-index:9;width:44px;height:44px;box-shadow:0 4px 15px #032c2040}
+.quick svg{width:28px;height:28px}.inside{width:35px;height:35px;margin-left:auto;background:#098559;flex-shrink:0}.cap button{margin:0;padding:0 6px}
+body:has(#chat:not([hidden])) .quick{display:none}#notice{font-size:12px;line-height:1.4;background:#edf3ff;padding:9px 15px;color:#415376}
+#chat{height:min(566px,calc(100dvh - 32px))}
+#ask button:disabled,#prompts button:disabled{opacity:.55;cursor:wait}
+#history .pending{font-style:italic}.cap span{line-height:1.4}
+@media(max-width:760px){.wa.quick{right:107px;width:37px;height:37px;bottom:11px}.quick svg{width:24px;height:24px}}
+@media(min-width:761px) and (max-width:1100px){.wa.quick{bottom:12px;right:125px}}
+html:not([lang=en]) .wa.quick{right:176px}
+@media(max-width:760px){html:not([lang=en]) .wa.quick{right:145px}}
 
 </style>
 <header id=top><a class=logo href=#top aria-label="Hamoodh Mohideen"><img class="signature" src="data:image/webp;base64,UklGRiRbAABXRUJQVlA4WAoAAAAQAAAAawIA7gAAQUxQSMBAAAAB/yckSPD/eGtEpO7hD9v/dVL6/7s/Z2Y7gaW7Q1A6lFYBA1DxJYig8rIVERtBUVRULAwUC7tFRPQFBiAm0i3dtcV2zMzjfrs//pjH4zmzI8yi33hH9H8C6P/8/3/+//+163g8Ho/zLxZfat2WHftc
@@ -2671,8 +2684,8 @@ IG4gCjAwMDAwMDAyMDkgMDAwMDAgbiAKMDAwMDAwMDMyMSAwMDAwMCBuIAowMDAwMDAwNTE0IDAwMDAw
 cgo8PAovSUQgCls8YzUyOWIzMGQyNmE4MGZlZWJmOTA0ZWExYjY0ZmEwNWE+PGM1MjliMzBkMjZhODBmZWViZjkwNGVhMWI2NGZhMDVhPl0KJSBSZXBvcnRMYWIgZ2VuZXJhdGVkIFBERiBkb2N1bWVudCAtLSBkaWdlc3QgKG9wZW5zb3VyY2UpCgovSW5mbyA3IDAg
 UgovUm9vdCA2IDAgUgovU2l6ZSAxMAo+PgpzdGFydHhyZWYKMzA4NAolJUVPRgo=" download="Hamoodh-Mohideen-CV.pdf">CV ↓</a><a href="https://www.linkedin.com/in/hamoodh-mohideen-21b64b430/">LinkedIn →</a></div></div></section>
 <section id=credentials><h2 data-t=cert></h2><p>Web Application Development Programme · Webcomms Global (Pvt) Ltd &amp; LK Domain Registry</p><p>Artificial Intelligence Training &amp; Workshops · Rysera STEM</p><a class=orange href="https://edu.google.accredible.com/db751f60-31e6-48f0-8be5-ebff12ef5643#acc.SNVmTF4i">Google · Accredible →</a></section><section id=skills><h2 data-t=skills></h2><div id=stack></div></section></main>
-<footer id=contact><small>04 / <span data-t=talk></span></small><h2 data-t=start></h2><div class=grid><div><a href="mailto:iamhamoodh@gmail.com">iamhamoodh@gmail.com →</a><br><br><a href="tel:+94773939812">+94 77 393 9812</a><br><br><a href="https://github.com/iamhamoodh-ctrl">GitHub →</a><p data-t=note></p><a href="https://www.linkedin.com/in/hamoodh-mohideen-21b64b430/">LinkedIn →</a></div><form><label data-t=name for=client></label><input id=client required maxlength=90 autocomplete=name><label data-t=brief for=brief></label><textarea id=brief required rows=5 maxlength=1000></textarea><button class=orange data-t=send></button></form></div><hr>© Hamoodh Mohideen <a style="float:right" href=#top>↑</a></footer>
-<button class="pixel" aria-controls="chat" aria-expanded="false">
+<footer id=contact><small>04 / <span data-t=talk></span></small><h2 data-t=start></h2><div class=grid><div><a href="mailto:iamhamoodh@gmail.com">iamhamoodh@gmail.com →</a><br><br><a class="wa wide" href="https://wa.me/94773939812" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Hamoodh" title="WhatsApp Hamoodh"><svg aria-hidden="true" viewBox="0 0 32 32" width="24" height="24" fill="currentColor"><path fill-rule="evenodd" d="M16 2a13.8 13.8 0 0 0-12 20.7L2 30l7.5-2A13.8 13.8 0 1 0 16 2Zm0 2.4A11.4 11.4 0 1 1 10 25.5l-.4-.2-4.2 1.1 1.1-4.1-.3-.5A11.4 11.4 0 0 1 16 4.4Z"/><path d="M11 9.5c.3-.2 1.6-.2 1.8.3l1.5 3.4c.2.6-.9 1.5-1.3 2-.2.3-.2.5 0 .8 1.2 2 2.6 3 4.5 3.8.4.2.7 0 .9-.3l1.4-1.7c.2-.3.5-.3.9-.1l3 1.4c.5.2.3 1.9 0 2.4-.6 1-2.4 2.1-4.2 1.7-3.9-.9-7.8-4.1-9.9-8-1.3-2.5-.3-4.7 1.4-5.7Z"/></svg>WhatsApp</a><br><br><a href="tel:+94773939812">+94 77 393 9812</a><br><br><a href="https://github.com/iamhamoodh-ctrl">GitHub →</a><p data-t=note></p><a href="https://www.linkedin.com/in/hamoodh-mohideen-21b64b430/">LinkedIn →</a></div><form><label data-t=name for=client></label><input id=client required maxlength=90 autocomplete=name><label data-t=brief for=brief></label><textarea id=brief required rows=5 maxlength=1000></textarea><button class=orange data-t=send></button></form></div><hr>© Hamoodh Mohideen <a style="float:right" href=#top>↑</a></footer>
+<a class="wa quick" href="https://wa.me/94773939812" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Hamoodh" title="WhatsApp Hamoodh"><svg aria-hidden="true" viewBox="0 0 32 32" width="24" height="24" fill="currentColor"><path fill-rule="evenodd" d="M16 2a13.8 13.8 0 0 0-12 20.7L2 30l7.5-2A13.8 13.8 0 1 0 16 2Zm0 2.4A11.4 11.4 0 1 1 10 25.5l-.4-.2-4.2 1.1 1.1-4.1-.3-.5A11.4 11.4 0 0 1 16 4.4Z"/><path d="M11 9.5c.3-.2 1.6-.2 1.8.3l1.5 3.4c.2.6-.9 1.5-1.3 2-.2.3-.2.5 0 .8 1.2 2 2.6 3 4.5 3.8.4.2.7 0 .9-.3l1.4-1.7c.2-.3.5-.3.9-.1l3 1.4c.5.2.3 1.9 0 2.4-.6 1-2.4 2.1-4.2 1.7-3.9-.9-7.8-4.1-9.9-8-1.3-2.5-.3-4.7 1.4-5.7Z"/></svg></a><button class="pixel" aria-controls="chat" aria-expanded="false">
 <img src="data:image/webp;base64,UklGRrRRAABXRUJQVlA4WAoAAAAQAAAA7wAA7wAAQUxQSNkVAAABHANp2zT+be/XEBET0NuAynyl6dje+P9fLKf9v9ec3c1mJVLiQYOF4u4pDsXd3SFU8VLc3R1SPjiEKu7uEoJDCf6JbWSja/N4vt8XZs7MnDlzTq9GxATQrW1b2bY8/09MSCoNWA0MciK3NuiEEohc
 C4HMJfLU17rIPfdcfb84IibAamZgZhbEm1kQBIFZEFill3nh8sFWxwfxliCHuyzsuqq93rP4nJRuFN0X9qurAguCBBYEgSXMxXJfKNSCo+upIJpZhkEGx/cCbsp69U6QxIIgsIRBbAUyHPKaB9CjA+udIEEQBJbILGdHdRPTPb7OSRpEk0SzCrJZ6SMXg/9wZP1kZhYE
 ibIOgixabg0BJKnn0Hqpuku/X0Ac+KcH/s8T2G+nKqKIZo/7X6DU0NDY0FAqJQgS2TqTHAkIz66/giCmoW3E2E13PeyP51xx8z0PPPzwQw/eN+Gmy88av//Way07uCmICwKzce8RL0ngnh9Yd1mpbekN9z1zwrOTfpi9qBefkp55U79+7f4LDlx3eJNFN//SlUGS0M9r
@@ -2814,10 +2827,10 @@ g3/ipKa82MVtN7jw4wP6a3CaspxaONMA8Um3Au/Z8P2jmzHRXxF7R1AX2/ON0aEphbZEPuvtQJDZHODd
 4ruU0mHrAOsnQB74iGwxCZGzVs/2Q4MuKgKvE3kRFbgXWGqor1v/y4MhkFYjZNYw0QGt1IddcWKPOooKwRQgCoySmMqqs4yCloYxPJyTbUdQq2MfeEJ6Kar0o8dej0zcdP412uRTUxf9yhBixH8fne3ma8r4ChQhHTLY9OqSsQLnGMlRo02/AvvfvWDeEw5bLb/IAOz2
 RrutOFhUkzwZtvye/ykiWdhn8VJC3jPZznSgvnI4nxOILZ0cIB8LVgj+9oW3prwUuE/zxIfhSqV7jR34SVsngN3dejxgoAAAAAA=" alt="" width="78" height="78"><strong></strong></button>
 <aside id="chat" hidden aria-label="Pixel">
-<div class="cap"><b>Pixel</b><span></span><button aria-label="Close">×</button></div>
-<div id="history" role="log" aria-live="polite"></div>
+<div class="cap"><b>Pixel</b><span></span><a class="wa inside" href="https://wa.me/94773939812" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Hamoodh" title="WhatsApp Hamoodh"><svg aria-hidden="true" viewBox="0 0 32 32" width="24" height="24" fill="currentColor"><path fill-rule="evenodd" d="M16 2a13.8 13.8 0 0 0-12 20.7L2 30l7.5-2A13.8 13.8 0 1 0 16 2Zm0 2.4A11.4 11.4 0 1 1 10 25.5l-.4-.2-4.2 1.1 1.1-4.1-.3-.5A11.4 11.4 0 0 1 16 4.4Z"/><path d="M11 9.5c.3-.2 1.6-.2 1.8.3l1.5 3.4c.2.6-.9 1.5-1.3 2-.2.3-.2.5 0 .8 1.2 2 2.6 3 4.5 3.8.4.2.7 0 .9-.3l1.4-1.7c.2-.3.5-.3.9-.1l3 1.4c.5.2.3 1.9 0 2.4-.6 1-2.4 2.1-4.2 1.7-3.9-.9-7.8-4.1-9.9-8-1.3-2.5-.3-4.7 1.4-5.7Z"/></svg></a><button aria-label="Close">×</button></div>
+<div id="notice"></div><div id="history" role="log" aria-live="polite"></div>
 <div id="prompts"></div>
-<form id="ask"><input autocomplete="off" maxlength="280" required><button aria-label="Send">↑</button></form>
+<form id="ask"><input autocomplete="off" maxlength="400" required><button aria-label="Send">↑</button></form>
 </aside>
 <script>
 const clock=()=>document.querySelector('time').textContent=new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Colombo'})
@@ -2987,13 +3000,51 @@ const answer=q=>{
  return [tr('I only know the topics on this page. Try a project name, or ask Hamoodh directly.|திட்டத்தின் பெயரை எழுதுங்கள் அல்லது ஹமூத்திடம் நேரடியாகக் கேளுங்கள்.|ව්‍යාපෘතියේ නම ලියන්න හෝ හමූද්ගෙන් කෙළින්ම අහන්න.'),'#contact',words.talk]
 }
 document.querySelectorAll('article').forEach((a,i)=>a.id='p'+i)
-function chatMessage(q){
- if(!q.trim())return
+const historyQuestions=[]
+const aiEndpoint='https://pixel-portfolio-ai.iamhamoodh.workers.dev/chat'
+const modelLabel=tr("AI assistant|AI உதவியாளர்|AI සහායක")
+$('.cap span').textContent=modelLabel
+$('#notice').textContent=tr("Cloudflare AI processes your question and up to 3 previous questions. Avoid private details. AI can make mistakes.|உங்கள் கேள்வியையும் முந்தைய 3 கேள்விகள் வரையிலும் Cloudflare AI செயலாக்கும். தனிப்பட்ட தகவல்களைப் பகிர வேண்டாம். பதில்களில் தவறுகள் இருக்கலாம்.|Cloudflare AI ඔබේ ප්‍රශ්නය සහ පෙර ප්‍රශ්න 3ක් දක්වා සකසයි. පෞද්ගලික තොරතුරු එවන්න එපා. පිළිතුරු වැරදි විය හැක.")
+const busyText=tr('Thinking…|யோசிக்கிறேன்…|සිතමින්…')
+const unavailable=tr('AI unavailable · From the portfolio|AI கிடைக்கவில்லை · தளத்திலிருந்து|AI නොමැත · වෙබ් අඩවියෙන්')
+let busy=false
+async function chatMessage(q){
+ q=q.trim()
+ if(!q||busy)return
+ busy=true
  showLine(q,null,null,true)
- showLine(...answer(q.trim()))
  question.value=''
+ const controls=document.querySelectorAll('#ask button,#prompts button')
+ controls.forEach(b=>b.disabled=true)
+ const pending=document.createElement('p')
+ pending.className='pending'
+ pending.textContent=busyText
+ log.append(pending)
+ log.scrollTop=log.scrollHeight
+ const stop=new AbortController()
+ const timer=setTimeout(()=>stop.abort(),30000)
+ try{
+ const res=await fetch(aiEndpoint,{method:'POST',headers:{'Content-Type':'application/json'},credentials:'omit',referrerPolicy:'no-referrer',body:JSON.stringify({questions:[...historyQuestions,q],lang:document.documentElement.lang}),signal:stop.signal})
+ if(!res.ok)throw Error('AI unavailable')
+ const data=await res.json()
+ if(typeof data.answer!=='string'||!data.answer.trim())throw Error('Empty response')
+ const text=data.answer.trim().replace(/\*\*/g,'')
+ pending.remove()
+ const contact=/whatsapp|contact|pricing|quote|email|கட்டண|මිල/i.test(text)
+ showLine(text,contact?'https://wa.me/94773939812':null,'WhatsApp')
+ }catch{
+ pending.remove()
+ const [info,url,label]=answer(q)
+ showLine(unavailable+'\n'+info,url,label)
+ }finally{
+ clearTimeout(timer)
+ historyQuestions.push(q)
+ if(historyQuestions.length>3)historyQuestions.shift()
+ busy=false
+ controls.forEach(b=>b.disabled=false)
+ }
 }
-for(const prompt of [words.services,words.projects,rate]){
+for(const prompt of [tr('What can he build?|என்ன சேவைகள்?|සේවා මොනවාද?'),tr('Compare his projects|திட்டங்களை ஒப்பிடு|ව්‍යාපෘති සසඳන්න'),rate]){
  const b=document.createElement('button')
  b.textContent=prompt
  b.onclick=()=>chatMessage(prompt)
