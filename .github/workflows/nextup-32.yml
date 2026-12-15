@@ -1,0 +1,57 @@
+name: Publish NextUp 3.2 and project films
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/nextup-32.yml']
+permissions:
+  contents: write
+  pages: write
+jobs:
+  release:
+    if: github.repository == 'iamhamoodh-ctrl/iamhamoodh-ctrl.github.io'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify the current site, new portfolio and installers
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo 'a5a9995a19d7ba8c49f19fb5d6f0814772f6e2568581f30f75e26482831e8549  index.html' | sha256sum -c -
+          test ! -e work
+          test -s scanmed-video.txt
+          cd "$RUNNER_TEMP"
+          for n in 0 1 2 3 4; do
+            curl -fsSL --max-time 120 --retry 3 "https://nextup-release-3-transfer.hamoodh-stud-2838.chatgpt.site/nextup32-$n.part" -o "piece-$n"
+          done
+          cat piece-{0,1,2,3,4} > nextup.tgz
+          echo 'bd70edc1d179d25af330ca51e0ea15c57a1e997b4fc4d800387d98e9e7cb2f38  nextup.tgz' | sha256sum -c -
+          mkdir pack
+          tar -xzf nextup.tgz -C pack
+          cd pack
+          echo '227cfadfd81b6eeb5cf5a820c4c5de0fd775c8953ac8151949218241dc3e9353  index.html' | sha256sum -c -
+          echo '6c2ff376b6dfb72704f9d391f6182a587c211f24d5856379f5eb14dca954d96a  NextUp-3.2.apk' | sha256sum -c -
+          echo 'e5078f48f9b6668fd133a35999024b134f318640c36ffd6c764863bb5f2a5d9a  NextUp-3.2-Windows-x64.zip' | sha256sum -c -
+          echo 'ecc35761c349fd1d49ff618a7bea751ecc16f595d911aecad538ae3c1813d026  work/nextup.mp4' | sha256sum -c -
+          unzip -tq NextUp-3.2.apk
+          unzip -tq NextUp-3.2-Windows-x64.zip
+          cp work/nextup.mp4 NextUp-3.2-Promo.mp4
+      - name: Publish verified release and projects on hamoodh.online
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag=nextup-v3.2.0-beta.1
+          src="$RUNNER_TEMP/pack"
+          cp "$src/index.html" index.html
+          cp -R "$src/work" ./work
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- index.html work
+          git commit -m 'Showcase eight project videos, add five concept renders and feature NextUp 3.2'
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
+          gh release create "$tag" "$src/NextUp-3.2.apk" "$src/NextUp-3.2-Windows-x64.zip" "$src/NextUp-3.2-Promo.mp4" --target "$GITHUB_SHA" --prerelease --title 'NextUp 3.2 · Study companion beta' --notes 'Native Android 8+ and Windows x64. Track study sessions by subject, compare practice papers and review app and website time. The video uses sample records. Back up existing records before updating. On Windows extract the full ZIP and run NextUp.exe. The Windows executable is unsigned. Study tools work offline. Google access is limited to approved testers. Optional Android website timing uses Accessibility and may count private tabs. Pause it before private browsing. On Windows, use the included browser extension or ActivityWatch. Designed by Hamoodh Mohideen.'
+          gh release view "$tag" --json assets --jq '.assets[] | [.name,.size,.digest]'
+          git push origin HEAD:main
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || echo 'Check the Pages deployment in the repository.'
