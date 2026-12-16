@@ -1,0 +1,44 @@
+name: Publish the CeyPass film
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/ceypass-portfolio.yml']
+permissions:
+  contents: write
+  pages: write
+jobs:
+  portfolio:
+    if: github.repository == 'iamhamoodh-ctrl/iamhamoodh-ctrl.github.io'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify the three portfolio files and publish to hamoodh.online
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test -d work
+          test ! -e work/ceypass.mp4
+          test ! -e work/ceypass.webp
+          echo '227cfadfd81b6eeb5cf5a820c4c5de0fd775c8953ac8151949218241dc3e9353  index.html' | sha256sum -c -
+          base='https://ceypass-hm-promo-transfer.hamoodh-stud-2838.chatgpt.site'
+          for item in portfolio.html ceypass.mp4 ceypass.webp; do
+            curl -fsSL --retry 3 --max-time 75 "$base/$item" -o "$RUNNER_TEMP/$item"
+          done
+          (
+            cd "$RUNNER_TEMP"
+            # Copy only the original HTML, excluding any suffix added by the transfer host.
+            head -c 1376532 portfolio.html > page.html
+            echo 'da6bccec3b9b3008c7d8b5405b3444c1e65a4fed4105fe02d4b5b88b2b9abe7d  page.html' | sha256sum -c -
+            echo '7c14923d538604905c629ed2d072b06ea0c5d932e6e60dd78035771cbd21728f  ceypass.mp4' | sha256sum -c -
+            echo '3df6413a5e20960c510b18dae842ff610e8a4b8634066b5606d43c996293c34a  ceypass.webp' | sha256sum -c -
+          )
+          cp "$RUNNER_TEMP/page.html" index.html
+          cp "$RUNNER_TEMP/ceypass.mp4" "$RUNNER_TEMP/ceypass.webp" work/
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- index.html work/ceypass.mp4 work/ceypass.webp
+          git commit -m 'Feature CeyPass in recent projects with the film and trilingual copy'
+          git push origin HEAD:main
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || echo 'Verify Pages build status'
