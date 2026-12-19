@@ -1,0 +1,46 @@
+name: Publish the Mabrook prayer calendar
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/mabrook-calendar.yml']
+permissions:
+  contents: write
+  pages: write
+jobs:
+  calendar:
+    if: github.repository == 'iamhamoodh-ctrl/iamhamoodh-ctrl.github.io'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify the portfolio update and publish to hamoodh.online
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          echo 'da6bccec3b9b3008c7d8b5405b3444c1e65a4fed4105fe02d4b5b88b2b9abe7d  index.html' | sha256sum -c -
+          base='https://hm-calendar-transfer-dec26.hamoodh-stud-2838.chatgpt.site'
+          batch="$RUNNER_TEMP/calendar"
+          mkdir -p "$batch/work"
+          for item in calendar.patch.gz work/calendar-marker.webp work/calendar-portrait.mp4 work/calendar-rows.webp work/calendar.mp4 work/calendar.webp; do
+            test ! -e "$item"
+            curl --fail --silent --show-error --location --retry 3 --max-time 90 "$base/$item" -o "$batch/$item"
+          done
+          (
+            cd "$batch"
+            echo '632e189b68bfbce95205e8bc42ad38c3fee07e5e75b14f95115451d880c80e63  calendar.patch.gz' | sha256sum -c -
+            echo 'd101295b824ef733515bb6d616b7089f6797c20bde49cbf04773cabfb291206e  work/calendar-marker.webp' | sha256sum -c -
+            echo '530bbfd8ad101d43185e902ebc4d710e7bb351ca933962541bb67ca229ab8a4a  work/calendar-portrait.mp4' | sha256sum -c -
+            echo '136ac560812f76310cfea3b1e807e4a1643a1b671d8be407c9416d7555a8a608  work/calendar-rows.webp' | sha256sum -c -
+            echo 'd1e32b334313c0a7d55fbdd86d6fb2476894394ac89b579e60d4dfd563dd9eb2  work/calendar.mp4' | sha256sum -c -
+            echo 'b016db8d09cb7eec6281cfb8980bdd131f83b9117e5bb43f6eadfe96910cba0f  work/calendar.webp' | sha256sum -c -
+          )
+          gzip -dc "$batch/calendar.patch.gz" | git apply --whitespace=error -
+          echo 'c249830037a401060f105b900f980a976e33466d334d43277787cd4ae0669520  index.html' | sha256sum -c -
+          cp "$batch"/work/* work/
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- index.html work/calendar-marker.webp work/calendar-portrait.mp4 work/calendar-rows.webp work/calendar.mp4 work/calendar.webp
+          git commit -m 'Show the Mabrook prayer calendar, add a draggable marker and match film buttons to the site blue'
+          git push origin HEAD:main
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
