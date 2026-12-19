@@ -1,4 +1,4 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><meta name="description" content="Explore Hamoodh Mohideen’s prayer calendar for Mabrook Centre, CeyPass, NextUp, ScanMed, web design and electronics projects in Sri Lanka."><title>Hamoodh Mohideen — Developer & Maker</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><meta name="description" content="Explore Hamoodh Mohideen’s projects in Sri Lanka, including FuelPass for Android, the Mabrook prayer calendar, CeyPass, NextUp and ScanMed."><title>Hamoodh Mohideen — Developer & Maker</title>
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth;--o:#2565ff;--bg:#f6f5f0}body{margin:0;background:var(--bg);color:#171716;font:16px Arial,sans-serif}a{color:inherit;text-decoration:none}a:hover,summary:hover,span{color:var(--o)}header,nav,.actions,.bottom{display:flex;align-items:center;justify-content:space-between}header{padding:0 6%;height:86px;border-bottom:1px solid #0002}nav{gap:3vw;font-size:15px}.logo{font:bold italic 37px Arial;letter-spacing:-4px}.dark,.orange{background:#171716;color:white;border-radius:40px;padding:15px 25px;font-size:15px;font-weight:600;transition:.3s}.orange{background:var(--o);color:#141414;padding:19px 27px}.orange:hover,.dark:hover{transform:translateY(-4px);color:white;box-shadow:0 7px 25px #0002}
 section,footer{padding:7vw 6%;overflow:hidden}.hero{height:clamp(660px,calc(100svh - 86px),72vw);position:relative;display:flex;align-items:center;padding-bottom:10vw;background:linear-gradient(90deg,#17171608 1px,transparent 1px),linear-gradient(#17171608 1px,transparent 1px);background-size:6vw 6vw}.intro{position:relative;z-index:2;animation:rise .85s both}small{font:600 12px monospace;letter-spacing:1.35px;text-transform:uppercase}i,.orbit:before{background:var(--o);width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:8px;box-shadow:0 0 0 5px #2565ff1a}h1,h2{font-size:8.95vw;line-height:.91;letter-spacing:-.085em;margin:32px 0}p{font-size:clamp(17px,1.38vw,24px);line-height:1.55;color:#51514e}.intro p{max-width:25em;width:39vw}.actions{justify-content:start;gap:32px;margin-top:35px;font-weight:bold;font-size:15px}.bottom{position:absolute;bottom:26px;left:6%;right:6%;z-index:3}.bottom small:last-child{background:var(--bg);padding:8px}
@@ -209,6 +209,23 @@ html:is([lang=ta],[lang=si]) #recent #calendarTitle{line-height:1.42;letter-spac
 #ceypass .cp-poster:focus-visible{outline:4px solid #3154ef}
 @media(prefers-reduced-motion:no-preference){#ceypass .cp-poster img{transition:transform .45s}#ceypass .cp-poster:hover img{transform:scale(1.025)}}
 @media(max-width:900px){#recent #ceypass{grid-template-columns:minmax(0,1fr)}}
+
+#recent #fuelpass{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.16fr) minmax(0,1fr);background:linear-gradient(110deg,#12313a,#10213a)}
+#fuelpass .story{justify-content:center;align-self:center;min-width:0}
+#recent #fuelpass small{font:700 13px/1.55 system-ui;color:#95e6c3;letter-spacing:.09em}
+#fuelpass #fpPoster{display:grid;place-items:center;position:relative;align-self:stretch;width:100%;padding:0;overflow:hidden;background:#f6faf6;outline-offset:-6px;cursor:pointer}
+#fpPoster img{width:100%;height:auto;display:block}
+#fuelpass #fpPoster:focus-visible{outline:4px solid #006451}
+#fpButtons{margin-top:0;gap:12px}
+#fpButtons .filmToggle,#fpDownload{min-height:48px}
+#fpDownload{display:inline-flex;gap:10px;justify-content:center;align-items:center;color:#102c26;background:#cefa79;border-radius:32px;padding:11px 17px;font:700 14px/1.45 system-ui;text-decoration:none;text-align:center}
+#fpDownload span{color:inherit}
+#fpDownload:hover{background:#e1ffa9}
+#fpDownload:focus-visible{outline:3px solid #fff;outline-offset:4px}
+#recent #fuelpass .fpMeta{margin-top:14px;color:#c1d9e5;font:500 14px/1.55 system-ui}
+@media(prefers-reduced-motion:no-preference){#fpPoster img{transition:transform .45s}#fpPoster:hover img{transform:scale(1.025)}}
+@media(max-width:900px){#recent #fuelpass{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:540px){#fuelpass #fpButtons{width:100%;display:grid;grid-template-columns:1fr;gap:10px}#fuelpass #fpButtons>*{width:100%}}
 </style>
 <header id=top><a class=logo href=#top aria-label="Hamoodh Mohideen"><img class="signature" src="data:image/webp;base64,UklGRiRbAABXRUJQVlA4WAoAAAAQAAAAawIA7gAAQUxQSMBAAAAB/yckSPD/eGtEpO7hD9v/dVL6/7s/Z2Y7gaW7Q1A6lFYBA1DxJYig8rIVERtBUVRULAwUC7tFRPQFBiAm0i3dtcV2zMzjfrs//pjH4zmzI8yi33hH9H8C6P/8/3/+//+163g8Ho/zLxZfat2WHftc
 cOUNt989ZcazL7zwwuynHpx0/fhL+p/VukFGgvNvEU9Kg64jbp/59ndrdh3OKaoIBIJBxQDAwYDfX5p3ZM+6ZV88f/foAe1rx/+rw5PZfvjdryzeeKxMidYiCGVmBlsBCdWCysIDqz595IquWd5/Y3gyO49/4af9pay1FkSUYWdmACJao/zoyteuPTPN+TeFk95lwss/
@@ -2026,6 +2043,18 @@ cgo8PAovSUQgCls8YzUyOWIzMGQyNmE4MGZlZWJmOTA0ZWExYjY0ZmEwNWE+PGM1MjliMzBkMjZhODBm
 UgovUm9vdCA2IDAgUgovU2l6ZSAxMAo+PgpzdGFydHhyZWYKMzA4NAolJUVPRgo=" download="Hamoodh-Mohideen-CV.pdf">CV ↓</a></small><small>LK　/　<time></time></small></div></section>
 <section id=services><small>01 / <span data-t=services></span></small><h2 data-t=offer></h2><div class=grid id=list></div></section>
 <section id=work><small>02 / <span data-t=projects></span></small><h2 data-t=selected></h2><div id="recent">
+<article id="fuelpass" aria-labelledby="fpName">
+<button type="button" id="fpPoster" aria-haspopup="dialog" aria-label="Play FuelPass"><img src="./work/fuelpass.webp" loading="lazy" decoding="async" width="1280" height="720" alt="FuelPass"></button>
+<div class="story">
+<small data-tr="ANDROID　/　SRI LANKA|ANDROID　/　இலங்கை|ANDROID　/　ශ්‍රී ලංකාව">ANDROID　/　SRI LANKA</small>
+<h3 id="fpName">FuelPass <em>1.0</em></h3>
+<p id="fpDescription" data-tr="I built FuelPass to find the right fuel QR at the pump. Pick a vehicle by photo or plate, show its saved code offline and track refills in litres and rupees.|எரிபொருள் நிலையத்தில் சரியான QR குறியீட்டை உடனே எடுக்க FuelPass உருவாக்கினேன். படம் அல்லது எண் மூலம் வாகனத்தைத் தேர்ந்தெடுத்து இணையம் இல்லாமலும் குறியீட்டைக் காட்டலாம். எரிபொருள் அளவையும் செலவையும் பதிவு செய்யலாம்.|පිරවුම්හලේදී නිවැරදි QR කේතය ඉක්මනින් සොයාගන්න මම FuelPass හැදුවා. රූපයෙන් හෝ අංකයෙන් වාහනය තෝරා අන්තර්ජාලය නැතිවත් සුරැකි කේතය පෙන්වන්න. ලීටර් ගණන සහ වැය කළ මුදල සටහන් කරන්න.">I built FuelPass to find the right fuel QR at the pump. Pick a vehicle by photo or plate, show its saved code offline and track refills in litres and rupees.</p>
+<div class="filmLinkRow" id="fpButtons">
+<a id="fpDownload" href="./work/FuelPass-1.0.apk" download="FuelPass-1.0.apk"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span data-tr="Download APK|APK பதிவிறக்கம்|APK බාගන්න">Download APK</span></a>
+</div>
+<div class="fpMeta" data-tr="Android 8.0+ · 169 KB · Independent QR wallet|Android 8.0+ · 169 KB · தனிப்பட்ட QR செயலி|Android 8.0+ · 169 KB · ස්වාධීන QR යෙදුම">Android 8.0+ · 169 KB · Independent QR wallet</div>
+</div>
+</article>
 <article id="mabrook-calendar" aria-labelledby="calendarTitle">
 <button type="button" id="calendarPoster" aria-haspopup="dialog" aria-label="Play Mabrook Prayer Calendar"><img src="./work/calendar.webp" loading="lazy" decoding="async" width="1280" height="720" alt="Mabrook Centre prayer calendar with a sliding marker"></button>
 <div class="story">
@@ -4749,8 +4778,8 @@ const translations=[
 '2026 Kaggle போட்டியில் SVR, CatBoost, LightGBM, XGBoost மாதிரிகளை இணைத்தேன். பொது RMSE 420.32534.|2026 Kaggle තරගයේදී SVR, CatBoost, LightGBM සහ XGBoost ඒකාබද්ධ කළා. පොදු RMSE 420.32534.',
 'மருந்துப் பொதிகளை வாசித்து அதிகாரப்பூர்வ தகவல்களைத் தேட உதவும் Android மாதிரி.|ඖෂධ ඇසුරුම් කියවා නිල තොරතුරු සොයාගැනීම සඳහා Android මූලාකෘතියක්.',
 'Huawei Y9 தொலைபேசியை மேசைத் திரையாக மாற்றும் 3D உறை வடிவமைப்பு.|Huawei Y9 දුරකථනය මේස තිරයක් ලෙස භාවිතයට සැලසුම් කළ ත්‍රිමාණ ආවරණයකි.']
-const filmKeys=['calendar','ceypass','nextup','mabrook','scanmed','padikkalam','gasguard','focus','rysera','dock']
-const filmNames=[tr('Mabrook Prayer Calendar|மப்ரூக் தொழுகை நேர நாட்காட்டி|මබ්රූක් සලාත් කාලසටහන'),'CeyPass 1.1','NextUp 3.2','Mabrook','ScanMed 3.0','Padikkalam','GasGuard BLE','Study Focus','Rysera STEM ML Competition','Smart display dock']
+const filmKeys=['fuelpass','calendar','ceypass','nextup','mabrook','scanmed','padikkalam','gasguard','focus','rysera','dock']
+const filmNames=['FuelPass 1.0',tr('Mabrook Prayer Calendar|மப்ரூக் தொழுகை நேர நாட்காட்டி|මබ්රූක් සලාත් කාලසටහන'),'CeyPass 1.1','NextUp 3.2','Mabrook','ScanMed 3.0','Padikkalam','GasGuard BLE','Study Focus','Rysera STEM ML Competition','Smart display dock']
 const films=$('#films'),player=$('#filmPlayer'),filmError=$('#filmErr')
 let filmIndex=0,playRequest=0
 function filmButton(key){
@@ -4758,10 +4787,14 @@ function filmButton(key){
  b.type='button';b.className='filmToggle';b.setAttribute('aria-haspopup','dialog')
  const label=tr('Watch film|காணொளி|වීඩියෝව')
  b.setAttribute('aria-label',label+' · '+filmNames[filmKeys.indexOf(key)])
- b.innerHTML='<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2Q3 0 5 1L15 7Q16 8 15 9L5 15Q3 16 3 14Z"/></svg>'+label+'<time>'+(key==='calendar'?'0:38':key==='ceypass'?'0:31':key==='nextup'?'0:36':'0:16')+'</time>'
+ b.innerHTML='<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2Q3 0 5 1L15 7Q16 8 15 9L5 15Q3 16 3 14Z"/></svg>'+label+'<time>'+(key==='fuelpass'?'0:32':key==='calendar'?'0:38':key==='ceypass'?'0:31':key==='nextup'?'0:36':'0:16')+'</time>'
  b.onclick=()=>showFilm(filmKeys.indexOf(key))
  return b
 }
+const fuelFilm=filmButton('fuelpass')
+$('#fpPoster').setAttribute('aria-label',fuelFilm.getAttribute('aria-label'))
+$('#fpPoster').onclick=()=>fuelFilm.click()
+$('#fpButtons').prepend(fuelFilm)
 const calendarFilm=filmButton('calendar')
 $('#calendarPoster').setAttribute('aria-label',calendarFilm.getAttribute('aria-label'))
 $('#calendarPoster').onclick=()=>calendarFilm.click()
@@ -4886,8 +4919,11 @@ function showLine(body,target,label,mine=false){
 showLine(intro)
 const rate=tr('Get a quote|மதிப்பீடு|මිල ගණන්')
 const isCalendar=q=>/prayer calendar|prayer times|mabrook calendar|marker slider|calendar slider|kurunegala calendar|தொழுகை|நாட்காட்டி|සලාත්|දින දර්ශනය|^calendar[?! .]*$/i.test(q)
-const calendarAnswer=()=>[$('#calendarDescription').textContent,'#mabrook-calendar',filmNames[0]]
+const calendarAnswer=()=>[$('#calendarDescription').textContent,'#mabrook-calendar',filmNames[filmKeys.indexOf('calendar')]]
+const isFuelPass=q=>/fuel[ -]?pass|fuel qr|எரிபொருள் QR|ඉන්ධන QR/i.test(q)
+const fuelAnswer=()=>[$('#fpDescription').textContent,'#fuelpass','FuelPass 1.0']
 const answer=q=>{
+ if(isFuelPass(q))return fuelAnswer()
  if(isCalendar(q))return calendarAnswer()
  const m=r=>r.test(q.toLowerCase())
  if(m(/price|cost|rate\b|budget|how much|quote|fee\b|deadline|time frame|how long|கட்டண|விலை|செலவு|மதிப்பீடு|මිල|ගාස්තු|වියදම/))return [tr('Hamoodh quotes each project individually. Send him your idea, must-have features, budget and target date. The form opens a draft in your email app.|திட்டத்திற்கேற்ப கட்டணம் மாறும். தேவைகள், செலவுத்திட்டம், காலக்கெடு ஆகியவற்றை மின்னஞ்சலில் அனுப்புங்கள்.|මිල ව්‍යාපෘතිය අනුව වෙනස් වෙනවා. අවශ්‍යතා, අයවැය සහ දිනය ඊමේල් කරන්න.'),'#contact',words.start]
@@ -4898,11 +4934,11 @@ const answer=q=>{
  if(m(/cey[ -]?pass|class qr|qr wallet/))return [$('#cpDescription').textContent,'#ceypass','CeyPass 1.1']
  if(m(/next ?up|mizan|meezan|மீசான்|මිසාන්/))return [$('#nextup p').textContent,'#nextup','NextUp 3.2']
  if(m(/mabrook|storefront|marketplace|மப்ரூக்|මබ්රූක්/))return [$('#mabrook p').textContent,'#mabrook','Mabrook']
- if(m(/recent|latest|newest|சமீப|මෑත/))return [filmNames[0]+' · CeyPass 1.1 · NextUp 3.2 · Mabrook · ScanMed 3.0.1','#recent',words.selected]
+ if(m(/recent|latest|newest|சமீப|මෑත/))return [filmNames.slice(0,2).join(' · ')+' · CeyPass 1.1 · NextUp 3.2 · Mabrook · ScanMed 3.0.1','#recent',words.selected]
  const n=[/padik|past paper|z-score/,/gas|leak/,/focus|timer/,/kaggle|competition|rmse/,/scan.?med|askmed|medicin/,/dock|huawei/].findIndex(m)
  if(n===4)return [$('#smLead').textContent,'#scanmed','ScanMed 3.0.1']
  if(n>=0)return [$('#p'+n+' p').textContent,'#p'+n,entries[n][0]]
- if(m(/project|portfolio|examples|work sample|திட்ட|படைப்பு|ව්‍යාපෘති|නිර්මාණ/))return [[filmNames[0],'CeyPass 1.1','NextUp 3.2','Mabrook',...entries.map(e=>e[0])].join(' · '),'#work',words.view]
+ if(m(/project|portfolio|examples|work sample|திட்ட|படைப்பு|ව්‍යාපෘති|නිර්මාණ/))return [[...filmNames.slice(0,2),'CeyPass 1.1','NextUp 3.2','Mabrook',...entries.map(e=>e[0])].join(' · '),'#work',words.view]
  if(m(/award|exhibition|invention|விருது|සම්මාන/))return [$('#timeline div:nth-child(2) p').textContent,'#about',words.path]
  if(m(/certificate|credential|training|சான்று|සහතික/))return ['Webcomms Global · LK Domain Registry · Rysera STEM · Google','#credentials',words.cert]
  if(m(/educat|school|college|கல்வி|අධ්‍යාපන/))return [$('#timeline div:nth-child(3) p').textContent,'#about','EMCC']
@@ -4928,6 +4964,9 @@ async function chatMessage(q){
  if(!q||busy)return
  busy=true
  showLine(q,null,null,true)
+ if(isFuelPass(q)&&!/price|hire|contact|quote|email/i.test(q)){
+  showLine(...fuelAnswer());question.value='';busy=false;return
+ }
  if(isCalendar(q)&&!/price|hire|contact|how much|quote|email|விலை|මිල/i.test(q)){
   showLine(...calendarAnswer());question.value='';busy=false;return
  }
@@ -4957,6 +4996,7 @@ async function chatMessage(q){
  pending.remove()
  const contact=/whatsapp|contact|pricing|quote|email|கட்டண|මිල/i.test(text)
  if(/recent|newest|latest|சமீப|මෑත/i.test(q)||(/next ?up|mizan/i.test(text)&&/mabrook/i.test(text)))showLine(text,'#recent',words.selected)
+ else if(isFuelPass(q+' '+text))showLine(text,'#fuelpass','FuelPass 1.0')
  else if(/cey[ -]?pass/i.test(q+' '+text))showLine(text,'#ceypass','CeyPass 1.1')
  else if(/next ?up|mizan/i.test(q+' '+text))showLine(text,'#nextup','NextUp 3.2')
  else if(/mabrook/i.test(q+' '+text))showLine(text,'#mabrook','Mabrook')
