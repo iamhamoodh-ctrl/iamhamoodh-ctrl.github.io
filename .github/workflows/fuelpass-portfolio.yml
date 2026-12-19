@@ -1,0 +1,38 @@
+name: Publish FuelPass 1.0
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/fuelpass-portfolio.yml']
+permissions:
+  contents: write
+  pages: write
+jobs:
+  publish:
+    if: github.repository == 'iamhamoodh-ctrl/iamhamoodh-ctrl.github.io' && github.run_number == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the homepage and publish the four verified FuelPass files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          echo 'c249830037a401060f105b900f980a976e33466d334d43277787cd4ae0669520  index.html' | sha256sum -c -
+          test -d work
+          base='https://fuelpass-hm-portfolio-files.hamoodh-stud-2838.chatgpt.site'
+          for file in fuelpass.mp4 fuelpass.webp FuelPass-1.0.apk; do
+            test ! -e "work/$file"
+            curl -fsSL --max-time 90 --retry 3 "$base/$file" -o "work/$file"
+          done
+          curl -fsSL --max-time 90 --retry 3 "$base/portfolio.bin" -o index.html
+          echo '18f0684f233683c0bed761de768697117024b425d67a49d697db72642fe7fbb2  index.html' | sha256sum -c -
+          echo '16bb1848186e0edcb4ea532fa4b431ee23c05c96b24a7fbadb1fe7373760bf53  work/fuelpass.mp4' | sha256sum -c -
+          echo '401c55a44edd31eaafafa4ab7e3730945065bc35726d57d6da33a14dc78035c2  work/fuelpass.webp' | sha256sum -c -
+          echo '5cfa7065c5a5d54a61b4e8f55d637f4ac855869f651855784e7f14ce4328279c  work/FuelPass-1.0.apk' | sha256sum -c -
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- index.html work/fuelpass.mp4 work/fuelpass.webp work/FuelPass-1.0.apk
+          git commit -m 'Feature FuelPass with its film, Android download and trilingual project card'
+          git push origin HEAD:main
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || echo 'Check the Pages build status'
