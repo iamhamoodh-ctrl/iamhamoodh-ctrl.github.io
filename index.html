@@ -1,4 +1,4 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><meta name="description" content="Hamoodh Mohideen builds CeyPass, NextUp, Mabrook, ScanMed, Android apps, websites, AI tools and ESP32 prototypes in Sri Lanka. Explore projects and request a freelance project."><title>Hamoodh Mohideen — Developer & Maker</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><meta name="description" content="Explore Hamoodh Mohideen’s prayer calendar for Mabrook Centre, CeyPass, NextUp, ScanMed, web design and electronics projects in Sri Lanka."><title>Hamoodh Mohideen — Developer & Maker</title>
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth;--o:#2565ff;--bg:#f6f5f0}body{margin:0;background:var(--bg);color:#171716;font:16px Arial,sans-serif}a{color:inherit;text-decoration:none}a:hover,summary:hover,span{color:var(--o)}header,nav,.actions,.bottom{display:flex;align-items:center;justify-content:space-between}header{padding:0 6%;height:86px;border-bottom:1px solid #0002}nav{gap:3vw;font-size:15px}.logo{font:bold italic 37px Arial;letter-spacing:-4px}.dark,.orange{background:#171716;color:white;border-radius:40px;padding:15px 25px;font-size:15px;font-weight:600;transition:.3s}.orange{background:var(--o);color:#141414;padding:19px 27px}.orange:hover,.dark:hover{transform:translateY(-4px);color:white;box-shadow:0 7px 25px #0002}
 section,footer{padding:7vw 6%;overflow:hidden}.hero{height:clamp(660px,calc(100svh - 86px),72vw);position:relative;display:flex;align-items:center;padding-bottom:10vw;background:linear-gradient(90deg,#17171608 1px,transparent 1px),linear-gradient(#17171608 1px,transparent 1px);background-size:6vw 6vw}.intro{position:relative;z-index:2;animation:rise .85s both}small{font:600 12px monospace;letter-spacing:1.35px;text-transform:uppercase}i,.orbit:before{background:var(--o);width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:8px;box-shadow:0 0 0 5px #2565ff1a}h1,h2{font-size:8.95vw;line-height:.91;letter-spacing:-.085em;margin:32px 0}p{font-size:clamp(17px,1.38vw,24px);line-height:1.55;color:#51514e}.intro p{max-width:25em;width:39vw}.actions{justify-content:start;gap:32px;margin-top:35px;font-weight:bold;font-size:15px}.bottom{position:absolute;bottom:26px;left:6%;right:6%;z-index:3}.bottom small:last-child{background:var(--bg);padding:8px}
@@ -147,10 +147,10 @@ html:not([lang=en]) .wa.quick{right:176px}
 .workTools,.filmBar,.filmNav,.filmToggle,.renderToggle,.filmNav button,.filmLinkRow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .workTools{justify-content:space-between;padding:12px 16px}
 .filmToggle,.renderToggle,.filmNav button{padding:10px 16px;border-radius:32px;min-height:44px;font:650 14px/1.45 system-ui;gap:9px;justify-content:center}
-.filmToggle{background:#8ff1dc;color:#07162d;min-width:0;transition:background-color .2s}
-.filmToggle time{padding-left:10px;border-left:1px solid #18434544;color:#14483f;font:600 12px/1.4 system-ui;font-variant-numeric:tabular-nums}
+.filmToggle{background:#2059e7;color:#fff;box-shadow:inset 0 0 0 1px #ffffff26;min-width:0;transition:background-color .2s}
+.filmToggle time{padding-left:10px;border-left:1px solid #ffffff70;color:#fff;font:600 12px/1.4 system-ui;font-variant-numeric:tabular-nums}
 .renderToggle,.filmNav button{background:#1c2b46;border:1px solid #465878;color:#edf5ff}
-.renderToggle[aria-pressed=true],.filmToggle:hover{color:#101d30;background:#fff}
+.filmToggle:hover{background:#174bcf;color:white}.filmToggle:active{background:#103caa}.renderToggle[aria-pressed=true]{color:#101d30;background:#fff}
 .renderToggle:hover,.filmNav button:hover{border-color:#8ff1dc}
 .filmLinkRow{gap:15px 22px;margin-top:auto}
 .filmLinkRow .storyLink{margin:0;min-height:44px;font-size:16px}
@@ -169,6 +169,38 @@ body:has(#films[open]){overflow:hidden}
 @media(max-width:520px){.workTools{gap:7px;padding:9px}.workTools button{font-size:13px;padding:9px 11px;gap:6px}.workVisual .workHint{font-size:10px;top:9px;left:9px}.filmBar,.filmNav{padding:7px 10px}.filmNav button{font-size:13px}}
 @media(max-height:480px){#films video{max-height:calc(96dvh - 113px)}.filmBar,.filmNav,#films .filmNav{padding:4px 10px}}
 
+#recent #mabrook-calendar{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.16fr) minmax(0,1fr);background:linear-gradient(115deg,#122545,#101e37)}
+#calendarPoster{position:relative;display:grid;place-items:center;padding:0;overflow:hidden;align-self:stretch;width:100%;background:#032c31;outline-offset:-5px}
+#calendarPoster img{width:100%;height:auto;display:block}
+#calendarPoster:focus-visible,#markerOpen:focus-visible,#markerDemo button:focus-visible{outline:3px solid white}
+#mabrook-calendar .story{justify-content:center;align-self:center;min-width:0}
+#recent #mabrook-calendar small{color:#a8c7ff;font:700 13px/1.55 system-ui;letter-spacing:.09em}
+#recent #calendarTitle{line-height:1.12;text-wrap:balance}
+#calendarButtons{margin-top:0;gap:9px 20px}
+#calendarButtons .filmToggle{min-height:48px}
+#calendarButtons .storyLink{color:#b7d1ff}
+#calendarButtons .storyLink:hover{color:white}
+#markerDemo{width:min(1020px,96vw,calc(133dvh - 180px));min-width:min(94vw,410px);max-width:96vw;padding:0;color:#edf4ff;border-radius:20px;border:1px solid #384968;background:#0e1b31;max-height:96dvh;margin:auto;overscroll-behavior:contain}
+#markerDemo::backdrop{background:#030712e6;backdrop-filter:blur(5px)}
+body:has(#markerDemo[open]){overflow:hidden}
+#markerPaper{position:relative;overflow:hidden;cursor:ns-resize;touch-action:none;user-select:none;background:#f7f4e9}
+#markerPaper:focus-visible{outline:4px solid #2059e7;outline-offset:-4px}
+#markerPaper img{pointer-events:none;display:block;height:auto}
+#calendarGrid{width:100%}
+#markerStrip{position:absolute;left:-.16835%;width:100.3367%;top:44.7222%;filter:drop-shadow(0 3px 3px #03171d50)}
+#markerDate{display:flex;align-items:center;justify-content:center;gap:18px;margin:14px auto 8px}
+#markerDate output{min-width:126px;text-align:center;font:650 17px/1.3 system-ui;color:white}
+#markerDate button{width:44px;height:44px;font:600 24px/1 system-ui;color:white;border-radius:50%;background:#2059e7}
+#markerDate button:disabled{opacity:.35;cursor:default}
+#markerHelp{font:400 16px/1.48 system-ui;text-align:center;margin:0 20px 18px;color:#d0ddf4}
+#films.calendarPortrait{width:min(96vw,calc((95dvh - 162px)*.5625));min-width:min(94vw,320px)}
+#films.calendarPortrait video{aspect-ratio:9/16;max-height:calc(96dvh - 165px)}
+#films.calendarPortrait .filmBar strong{font-size:16px}
+#films.calendarPortrait .filmNav button{font-size:13px;padding:9px 13px}
+@media(prefers-reduced-motion:no-preference){#calendarPoster img{transition:transform .45s}#calendarPoster:hover img{transform:scale(1.025)}}
+@media(max-width:900px){#recent #mabrook-calendar{grid-template-columns:minmax(0,1fr)}}
+html:is([lang=ta],[lang=si]) #recent #calendarTitle{line-height:1.42;letter-spacing:0;font-size:clamp(23px,2.35vw,48px)}
+@media(max-height:480px){#markerDemo .filmBar{padding:2px 10px}#markerDate{margin:5px auto}}
 #recent #ceypass{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.16fr) minmax(0,1fr);align-items:stretch;background:linear-gradient(115deg,#192e51,#111d35)}
 #ceypass .cp-poster{display:block;position:relative;overflow:hidden;background:#f6f9ff;padding:0;width:100%;align-self:stretch;outline-offset:-6px;border:none;cursor:pointer}
 #ceypass .cp-poster img{display:block;width:100%;height:auto;aspect-ratio:16/9}
@@ -1994,6 +2026,16 @@ cgo8PAovSUQgCls8YzUyOWIzMGQyNmE4MGZlZWJmOTA0ZWExYjY0ZmEwNWE+PGM1MjliMzBkMjZhODBm
 UgovUm9vdCA2IDAgUgovU2l6ZSAxMAo+PgpzdGFydHhyZWYKMzA4NAolJUVPRgo=" download="Hamoodh-Mohideen-CV.pdf">CV ↓</a></small><small>LK　/　<time></time></small></div></section>
 <section id=services><small>01 / <span data-t=services></span></small><h2 data-t=offer></h2><div class=grid id=list></div></section>
 <section id=work><small>02 / <span data-t=projects></span></small><h2 data-t=selected></h2><div id="recent">
+<article id="mabrook-calendar" aria-labelledby="calendarTitle">
+<button type="button" id="calendarPoster" aria-haspopup="dialog" aria-label="Play Mabrook Prayer Calendar"><img src="./work/calendar.webp" loading="lazy" decoding="async" width="1280" height="720" alt="Mabrook Centre prayer calendar with a sliding marker"></button>
+<div class="story">
+<small data-tr="MABROOK CENTRE　/　PRINT &amp; MOTION|MABROOK CENTRE　/　அச்சு மற்றும் காணொளி|MABROOK CENTRE　/　මුද්‍රණ හා වීඩියෝ නිර්මාණ"></small>
+<h3 id="calendarTitle" data-tr="Prayer Calendar|தொழுகை நேர நாட்காட்டி|සලාත් කාලසටහන">Prayer Calendar</h3>
+<p id="calendarDescription" data-tr="I designed an A3 wall calendar for Mabrook Centre in Kurunegala District. One reusable marker frames the day’s prayer times. Its Arabic and English labels move with it, and the elastic stays hidden behind the board.|குருநாகல் மாவட்டத்திலுள்ள மப்ரூக் சென்டருக்காக இந்த A3 சுவர் நாட்காட்டியை வடிவமைத்தேன். அரபு மற்றும் ஆங்கிலப் பெயர்களுடன் கூடிய ஒரே பட்டையை நகர்த்தி ஒவ்வொரு நாளின் தொழுகை நேரங்களையும் பார்க்கலாம். பட்டையைத் தாங்கும் இழுவை நூல் அட்டையின் பின்னால் மறைந்திருக்கும்.|කුරුණෑගල දිස්ත්‍රික්කයේ මබ්රූක් සෙන්ටර් සඳහා මම මේ A3 බිත්ති දින දර්ශනය නිර්මාණය කළා. අරාබි සහ ඉංග්‍රීසි නම් සහිත එකම තීරුව දිනයට ගැළපෙන ලෙස ගෙන ගිය විට එදින සලාත් වේලාවන් පෙනෙනවා. එය රඳවන ඉලාස්ටික් නූල ඇත්තේ පුවරුව පිටුපසයි."></p>
+<div class="filmLinkRow" id="calendarButtons"><button class="storyLink" type="button" id="markerOpen" aria-haspopup="dialog" data-tr="Try the marker|பட்டையை நகர்த்திப் பாருங்கள்|තීරුව ගෙන ගොස් බලන්න">Try the marker</button></div>
+</div>
+</article>
+
 <article id="ceypass" aria-labelledby="cpName">
 <button type="button" class="cp-poster" aria-haspopup="dialog" aria-label="Play CeyPass"><img src="./work/ceypass.webp" loading="lazy" decoding="async" width="1280" height="720" alt="CeyPass"></button>
 <div class="story">
@@ -2233,6 +2275,18 @@ s0MaeVrCslErjmFRhdJrkglCK4sRUy64udycCwmy8lhwNljBzECXqJe2vPm+R9ownGodb9uPDscwVfEm
 </div>
 </article>
 </div>
+<dialog id="markerDemo" aria-labelledby="markerTitle">
+<div class="filmBar">
+<strong id="markerTitle" data-tr="January · Kurunegala|ஜனவரி · குருநாகல்|ජනවාරි · කුරුණෑගල">January · Kurunegala</strong>
+<button id="markerClose" type="button" autofocus aria-label="Close">×</button>
+</div>
+<div id="markerPaper" role="slider" aria-valuemin="10" aria-valuemax="24" aria-valuenow="18" aria-orientation="vertical" tabindex="0" aria-labelledby="markerTitle" aria-describedby="markerHelp">
+<img id="calendarGrid" alt="" width="1782" height="1080" draggable="false" loading="lazy" src="./work/calendar-rows.webp">
+<img id="markerStrip" alt="" width="1788" height="213" draggable="false" loading="lazy" src="./work/calendar-marker.webp">
+</div>
+<div id="markerDate"><button type="button" id="markerPrev" aria-label="Previous day">−</button><output id="markerSelection" aria-live="polite"></output><button type="button" id="markerNext" aria-label="Next day">+</button></div>
+<p id="markerHelp" data-tr="Drag the marker or use the buttons to change the date. This sample covers January 10–24.|பட்டையை நகர்த்தியோ பொத்தான்களை அழுத்தியோ தேதியை மாற்றலாம். இந்த மாதிரியில் ஜனவரி 10 முதல் 24 வரை பார்க்கலாம்.|දිනය වෙනස් කිරීමට තීරුව අදින්න හෝ බොත්තම් භාවිත කරන්න. මෙහි ජනවාරි 10 සිට 24 දක්වා පෙන්වයි."></p>
+</dialog>
 <dialog id="films" aria-labelledby="filmTitle">
 <div class="filmBar"><strong id="filmTitle" aria-live="polite"></strong><button type="button" id="filmClose" autofocus aria-label="Close">×</button></div>
 <video controls playsinline preload="none" id="filmPlayer"></video>
@@ -4695,8 +4749,8 @@ const translations=[
 '2026 Kaggle போட்டியில் SVR, CatBoost, LightGBM, XGBoost மாதிரிகளை இணைத்தேன். பொது RMSE 420.32534.|2026 Kaggle තරගයේදී SVR, CatBoost, LightGBM සහ XGBoost ඒකාබද්ධ කළා. පොදු RMSE 420.32534.',
 'மருந்துப் பொதிகளை வாசித்து அதிகாரப்பூர்வ தகவல்களைத் தேட உதவும் Android மாதிரி.|ඖෂධ ඇසුරුම් කියවා නිල තොරතුරු සොයාගැනීම සඳහා Android මූලාකෘතියක්.',
 'Huawei Y9 தொலைபேசியை மேசைத் திரையாக மாற்றும் 3D உறை வடிவமைப்பு.|Huawei Y9 දුරකථනය මේස තිරයක් ලෙස භාවිතයට සැලසුම් කළ ත්‍රිමාණ ආවරණයකි.']
-const filmKeys=['ceypass','nextup','mabrook','scanmed','padikkalam','gasguard','focus','rysera','dock']
-const filmNames=['CeyPass 1.1','NextUp 3.2','Mabrook','ScanMed 3.0','Padikkalam','GasGuard BLE','Study Focus','Rysera STEM ML Competition','Smart display dock']
+const filmKeys=['calendar','ceypass','nextup','mabrook','scanmed','padikkalam','gasguard','focus','rysera','dock']
+const filmNames=[tr('Mabrook Prayer Calendar|மப்ரூக் தொழுகை நேர நாட்காட்டி|මබ්රූක් සලාත් කාලසටහන'),'CeyPass 1.1','NextUp 3.2','Mabrook','ScanMed 3.0','Padikkalam','GasGuard BLE','Study Focus','Rysera STEM ML Competition','Smart display dock']
 const films=$('#films'),player=$('#filmPlayer'),filmError=$('#filmErr')
 let filmIndex=0,playRequest=0
 function filmButton(key){
@@ -4704,10 +4758,52 @@ function filmButton(key){
  b.type='button';b.className='filmToggle';b.setAttribute('aria-haspopup','dialog')
  const label=tr('Watch film|காணொளி|වීඩියෝව')
  b.setAttribute('aria-label',label+' · '+filmNames[filmKeys.indexOf(key)])
- b.innerHTML='<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2Q3 0 5 1L15 7Q16 8 15 9L5 15Q3 16 3 14Z"/></svg>'+label+'<time>'+(key==='ceypass'?'0:31':key==='nextup'?'0:36':'0:16')+'</time>'
+ b.innerHTML='<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2Q3 0 5 1L15 7Q16 8 15 9L5 15Q3 16 3 14Z"/></svg>'+label+'<time>'+(key==='calendar'?'0:38':key==='ceypass'?'0:31':key==='nextup'?'0:36':'0:16')+'</time>'
  b.onclick=()=>showFilm(filmKeys.indexOf(key))
  return b
 }
+const calendarFilm=filmButton('calendar')
+$('#calendarPoster').setAttribute('aria-label',calendarFilm.getAttribute('aria-label'))
+$('#calendarPoster').onclick=()=>calendarFilm.click()
+$('#calendarButtons').prepend(calendarFilm)
+;(()=>{
+ const modal=$('#markerDemo'),paper=$('#markerPaper'),strip=$('#markerStrip'),prev=$('#markerPrev'),next=$('#markerNext')
+ const format=new Intl.DateTimeFormat(['en-GB','ta-LK','si-LK'][l],{month:'long',day:'numeric'})
+ const name=day=>format.format(new Date(2024,0,day))
+ let day=18,drag=null
+ function move(n){
+  day=Math.min(24,Math.max(10,Math.round(n)))
+  // Printed artwork starts 140 mm down the sheet. The window is 22.5 mm below the top edge.
+  strip.style.top=((63+10*day-140-22.5)*100/180)+'%'
+  paper.setAttribute('aria-valuenow',String(day))
+  paper.setAttribute('aria-valuetext',name(day))
+  $('#markerSelection').textContent=name(day)
+  prev.disabled=day===10
+  next.disabled=day===24
+ }
+ const ordinate=e=>180*(e.clientY-paper.getBoundingClientRect().top)/paper.getBoundingClientRect().height
+ paper.onpointerdown=e=>{
+  if(!e.isPrimary||e.button!==0)return
+  const y=ordinate(e),dy=y-(day*10-77)
+  drag={id:e.pointerId,offset:dy>=-22.5&&dy<=13?dy:0}
+  paper.setPointerCapture(e.pointerId)
+  if(!drag.offset)move((y+77)/10)
+ }
+ paper.onpointermove=e=>{if(drag&&drag.id===e.pointerId)move((ordinate(e)-drag.offset+77)/10)}
+ paper.onlostpointercapture=paper.onpointerup=paper.onpointercancel=()=>{drag=null}
+ paper.onkeydown=e=>{
+  const to={ArrowUp:day-1,ArrowLeft:day-1,ArrowDown:day+1,ArrowRight:day+1,Home:10,End:24}
+  if(Object.hasOwn(to,e.key)){e.preventDefault();move(to[e.key])}
+ }
+ prev.setAttribute('aria-label',tr('Previous day|முந்தைய நாள்|පෙර දිනය'))
+ next.setAttribute('aria-label',tr('Next day|அடுத்த நாள்|ඊළඟ දිනය'))
+ prev.onclick=()=>move(day-1)
+ next.onclick=()=>move(day+1)
+ $('#markerClose').setAttribute('aria-label',tr('Close|மூடு|වසන්න'))
+ $('#markerClose').onclick=()=>modal.close()
+ $('#markerOpen').onclick=()=>{move(18);modal.showModal()}
+ modal.onclick=e=>{if(e.target===modal)modal.close()}
+})()
 const cpFilm=filmButton('ceypass')
 const cpPoster=$('#ceypass .cp-poster')
 cpPoster.setAttribute('aria-label',cpFilm.getAttribute('aria-label'))
@@ -4722,6 +4818,8 @@ async function showFilm(i){
  const req=++playRequest
  movie.pause();player.pause();filmIndex=i;filmError.textContent=''
  const key=filmKeys[i],next=(i+1)%filmKeys.length
+ const portrait=key==='calendar'&&matchMedia('(max-width: 760px) and (orientation: portrait)').matches
+ films.classList.toggle('calendarPortrait',portrait)
  $('#filmTitle').textContent=filmNames[i]
  $('#filmPos').textContent=(i+1)+' / '+filmKeys.length
  $('#filmNext').textContent=tr('Next|அடுத்து|ඊළඟ')+' · '+filmNames[next]+' →'
@@ -4730,7 +4828,7 @@ async function showFilm(i){
  player.removeAttribute('src');player.load()
  if(!films.open)films.showModal()
  try{
-  const src=key==='scanmed'?await scanmedSource():'./work/'+key+'.mp4'
+  const src=key==='scanmed'?await scanmedSource():portrait?'./work/calendar-portrait.mp4':'./work/'+key+'.mp4'
   if(req!==playRequest||!films.open)return
   player.src=src
   await player.play()
@@ -4787,7 +4885,10 @@ function showLine(body,target,label,mine=false){
 }
 showLine(intro)
 const rate=tr('Get a quote|மதிப்பீடு|මිල ගණන්')
+const isCalendar=q=>/prayer calendar|prayer times|mabrook calendar|marker slider|calendar slider|kurunegala calendar|தொழுகை|நாட்காட்டி|සලාත්|දින දර්ශනය|^calendar[?! .]*$/i.test(q)
+const calendarAnswer=()=>[$('#calendarDescription').textContent,'#mabrook-calendar',filmNames[0]]
 const answer=q=>{
+ if(isCalendar(q))return calendarAnswer()
  const m=r=>r.test(q.toLowerCase())
  if(m(/price|cost|rate\b|budget|how much|quote|fee\b|deadline|time frame|how long|கட்டண|விலை|செலவு|மதிப்பீடு|මිල|ගාස්තු|වියදම/))return [tr('Hamoodh quotes each project individually. Send him your idea, must-have features, budget and target date. The form opens a draft in your email app.|திட்டத்திற்கேற்ப கட்டணம் மாறும். தேவைகள், செலவுத்திட்டம், காலக்கெடு ஆகியவற்றை மின்னஞ்சலில் அனுப்புங்கள்.|මිල ව්‍යාපෘතිය අනුව වෙනස් වෙනවා. අවශ්‍යතා, අයවැය සහ දිනය ඊමේල් කරන්න.'),'#contact',words.start]
  if(m(/hire|email|call|phone|contact|talk|available|reach|தொடர்பு|மின்னஞ்சல்|අමත|සම්බන්ධ|දුරකථන/))return ['iamhamoodh@gmail.com\n+94 77 393 9812','#contact',words.talk]
@@ -4797,11 +4898,11 @@ const answer=q=>{
  if(m(/cey[ -]?pass|class qr|qr wallet/))return [$('#cpDescription').textContent,'#ceypass','CeyPass 1.1']
  if(m(/next ?up|mizan|meezan|மீசான்|මිසාන්/))return [$('#nextup p').textContent,'#nextup','NextUp 3.2']
  if(m(/mabrook|storefront|marketplace|மப்ரூக்|මබ්රූක්/))return [$('#mabrook p').textContent,'#mabrook','Mabrook']
- if(m(/recent|latest|newest|சமீப|මෑත/))return ['CeyPass 1.1 · NextUp 3.2 · Mabrook · ScanMed 3.0.1','#recent',words.selected]
+ if(m(/recent|latest|newest|சமீப|මෑත/))return [filmNames[0]+' · CeyPass 1.1 · NextUp 3.2 · Mabrook · ScanMed 3.0.1','#recent',words.selected]
  const n=[/padik|past paper|z-score/,/gas|leak/,/focus|timer/,/kaggle|competition|rmse/,/scan.?med|askmed|medicin/,/dock|huawei/].findIndex(m)
  if(n===4)return [$('#smLead').textContent,'#scanmed','ScanMed 3.0.1']
  if(n>=0)return [$('#p'+n+' p').textContent,'#p'+n,entries[n][0]]
- if(m(/project|portfolio|examples|work sample|திட்ட|படைப்பு|ව්‍යාපෘති|නිර්මාණ/))return [['CeyPass 1.1','NextUp 3.2','Mabrook',...entries.map(e=>e[0])].join(' · '),'#work',words.view]
+ if(m(/project|portfolio|examples|work sample|திட்ட|படைப்பு|ව්‍යාපෘති|නිර්මාණ/))return [[filmNames[0],'CeyPass 1.1','NextUp 3.2','Mabrook',...entries.map(e=>e[0])].join(' · '),'#work',words.view]
  if(m(/award|exhibition|invention|விருது|සම්මාන/))return [$('#timeline div:nth-child(2) p').textContent,'#about',words.path]
  if(m(/certificate|credential|training|சான்று|සහතික/))return ['Webcomms Global · LK Domain Registry · Rysera STEM · Google','#credentials',words.cert]
  if(m(/educat|school|college|கல்வி|අධ්‍යාපන/))return [$('#timeline div:nth-child(3) p').textContent,'#about','EMCC']
@@ -4827,6 +4928,12 @@ async function chatMessage(q){
  if(!q||busy)return
  busy=true
  showLine(q,null,null,true)
+ if(isCalendar(q)&&!/price|hire|contact|how much|quote|email|விலை|මිල/i.test(q)){
+  showLine(...calendarAnswer());question.value='';busy=false;return
+ }
+ if(/^(?:show me |your |what are your |show |tell me about your )?(?:recent|latest|newest)(?: projects?| work)?[?!. ]*$/i.test(q)){
+  showLine(...answer(q));question.value='';busy=false;return
+ }
  if(/^(?:cey[ -]?pass(?: 1\.1)?[?.! ]*|(?:what is|tell me about|show me) cey[ -]?pass[?.! ]*)$/i.test(q)){
   showLine($('#cpDescription').textContent,'#ceypass','CeyPass 1.1')
   question.value='';busy=false;return
