@@ -1,0 +1,45 @@
+name: Update Hamoodh's portfolio homepage
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/portfolio-home-2026.yml']
+permissions:
+  contents: write
+  pages: write
+jobs:
+  publish:
+    if: github.repository == 'iamhamoodh-ctrl/iamhamoodh-ctrl.github.io' && github.run_number == 1 && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify the previous homepage
+        run: |
+          set -euo pipefail
+          echo '18f0684f233683c0bed761de768697117024b425d67a49d697db72642fe7fbb2  index.html' | sha256sum -c -
+          test -d work
+          test ! -e media
+          test ! -e main.js
+          test ! -e style.css
+          test ! -e content.js
+          test ! -e Hamoodh-Mohideen-CV.pdf
+          test -f CNAME
+      - name: Fetch and check the tested homepage package
+        run: |
+          set -euo pipefail
+          curl -fsSL --max-time 90 --retry 4 --retry-all-errors 'https://hamoodh-mohideen.hamoodh-stud-2838.chatgpt.site/portfolio.bin' -o "$RUNNER_TEMP/portfolio.zip"
+          echo '031cc48421f1f4f7a57fe5114b172c88380e669af31809cac27cc4a2756147bc  '"$RUNNER_TEMP/portfolio.zip" | sha256sum -c -
+          unzip -oq "$RUNNER_TEMP/portfolio.zip" index.html content.js main.js style.css Hamoodh-Mohideen-CV.pdf 'media/*'
+          node --check main.js
+          node --check content.js
+      - name: Commit only the verified site files and request a Pages build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- index.html style.css main.js content.js Hamoodh-Mohideen-CV.pdf media
+          git commit -m 'Redesign portfolio with interactive galleries, student story and trilingual navigation'
+          git push origin HEAD:main
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || echo 'Check the Pages build status'
