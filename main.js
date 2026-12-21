@@ -35,7 +35,7 @@ $('#mobile').innerHTML=nav.map(([id,label,ic,col])=>`<a href="#${id}"><b style="
 const menu=$('#menu');$('#openmenu').onclick=()=>{menu.showModal();$('#openmenu').setAttribute('aria-expanded','true')};menu.onclose=()=>$('#openmenu').setAttribute('aria-expanded','false');$('#mobile').onclick=e=>{if(e.target.closest('a'))menu.close()};
 const links=$$('#wide a'),slider=$('.slider');let current=-1,queued=false;
 function update(force=false){
- queued=false;let next=0;nav.forEach(([id],i)=>{if(i&&$('#'+id).getBoundingClientRect().top<innerHeight*.34)next=i});
+ queued=false;depth();let next=0;nav.forEach(([id],i)=>{if(i&&$('#'+id).getBoundingClientRect().top<innerHeight*.34)next=i});
  if(current!==next||force){current=next;links.forEach((n,i)=>{if(next===i)n.setAttribute('aria-current','location');else n.removeAttribute('aria-current')});
  const target=links[next];slider.hidden=!target;if(target){slider.style.width=target.offsetWidth+'px';slider.style.transform='translateX('+target.offsetLeft+'px)'}}
  $('#bar').classList.toggle('dim',scrollY>50);$('#progress').style.transform='scaleX('+scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)+')';
@@ -54,15 +54,153 @@ const tech=[
  ['ESP32','<path fill="#ef3c32" d="M4 3c15 0 25 10 25 25h-5C24 16 16 8 4 8Zm0 8c10 0 17 7 17 17h-5c0-7-5-12-12-12Z"/><circle fill="#ef3c32" cx="8" cy="24" r="5"/>']];
 const stack=tech.map(([name,path])=>`<span><svg aria-hidden="true" viewBox="0 0 32 32">${path}</svg>${name}</span>`).join('');
 $('#ticker').innerHTML=`<div class="techs">${stack}</div><div class="techs" aria-hidden="true">${stack}</div>`;
-const io=new IntersectionObserver(items=>items.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('wait');io.unobserve(e.target)}}),{rootMargin:'70px'});
-if(motion){
- const world=$('.world');$('.hero').addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;world.style.setProperty('--x',(e.clientX/innerWidth-.5)*19+'px');world.style.setProperty('--y',(e.clientY/innerHeight-.5)*14+'px')});
- document.addEventListener('click',e=>{
-  if(!e.detail||e.target.closest('input,textarea,video,select'))return;
-  const b=document.createElement('div');b.className='burst';b.setAttribute('aria-hidden','true');b.style.left=e.clientX+'px';b.style.top=e.clientY+'px';
-  for(let i=0;i<12;i++){const ray=document.createElement('i');ray.style.setProperty('--r',i*30+'deg');b.append(ray)}
-  (e.target.closest('dialog[open]')||document.body).append(b);setTimeout(()=>b.remove(),530)
- },true);
+// Keep native scrolling for touch, assistive input and independent scroll areas.
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const root=document.documentElement,hero=$('.hero'),world=$('.world');
+const motionStyle=document.createElement('style');
+motionStyle.textContent=`
+@media (prefers-reduced-motion:no-preference){
+ .projects .card{animation:none}
+ .hero:before{translate:0 var(--sky-offset,0px)}
+ .world .tracks{translate:0 var(--orbit-offset,0px)}
+ .float.f1,.float.f4{translate:0 var(--front-offset,0px)}
+ .float.f2,.float.f3{translate:0 var(--back-offset,0px)}
+ #menu[open]{animation:pop .32s cubic-bezier(.2,1.28,.38,1)}
+ #menu[open] #mobile a{animation:up .48s var(--ease) var(--menu-delay) backwards}
+ .burst{margin:0;border:0;padding:0;width:0;height:0;inset:auto;overflow:visible;background:transparent}
+ .burst::backdrop{background:transparent;pointer-events:none}
+ .burst i{background:#087aff;box-shadow:0 0 1px 1px #ffffff50;width:2.5px;height:11px;top:-5.5px;left:-1.25px;animation:shoot .52s cubic-bezier(.18,.67,.25,1) both}
+ .burst i:nth-child(even){--reach:-31px;background:#379cff}
+ .burst i:nth-child(odd){--reach:-39px}
+}
+@keyframes shoot{
+ 0%{transform:translateY(-3px) scaleY(.32);opacity:.95}
+ 40%{transform:translateY(-21px) scaleY(1);opacity:1}
+ 100%{transform:translateY(var(--reach)) scaleY(.08);opacity:0}
+}`;
+document.head.append(motionStyle);
+let frame=0,glide=null;
+const limit=y=>Math.max(0,Math.min(y,root.scrollHeight-innerHeight));
+function stopGlide(){
+ if(frame)cancelAnimationFrame(frame);
+ frame=0;glide=null;
+}
+function moveFrame(now){
+ const g=glide;
+ if(!g||reduced.matches||document.hidden||Math.abs(scrollY-g.lastY)>2)return stopGlide();
+ const elapsed=Math.max(0,now-g.start);
+ if(g.duration){
+  const t=Math.min(1,elapsed/g.duration);
+  g.y=g.from+(g.to-g.from)*(1-(1-t)**4);
+ }else{
+  const dt=Math.max(1,Math.min(64,now-g.time));
+  g.y+=(g.to-g.y)*(1-Math.exp(-dt/105));
+ }
+ g.time=now;
+ const done=Math.abs(g.to-g.y)<.45;
+ scrollTo({top:done?g.to:g.y,behavior:'instant'});
+ g.lastY=scrollY;
+ if(done)return stopGlide();
+ frame=requestAnimationFrame(moveFrame);
+}
+function glideTo(top,duration=0){
+ const to=limit(top),from=scrollY;
+ if(glide&&!duration&&!glide.duration){glide.to=to;return}
+ stopGlide();
+ if(Math.abs(to-from)<.45)return;
+ const now=performance.now();
+ glide={from,to,duration,y:from,lastY:from,start:now,time:now-8};
+ frame=requestAnimationFrame(moveFrame);
+}
+function goToSection(el){
+ if(reduced.matches)return el.scrollIntoView();
+ const pad=parseFloat(getComputedStyle(root).scrollPaddingTop)||0;
+ const y=el===document.body?0:scrollY+el.getBoundingClientRect().top-pad-(parseFloat(getComputedStyle(el).scrollMarginTop)||0);
+ glideTo(y,Math.min(1250,480+Math.sqrt(Math.abs(y-scrollY))*10));
+}
+for(const type of ['pointerdown','touchstart','keydown','popstate','hashchange','pagehide','blur']){
+ window.addEventListener(type,stopGlide,{passive:true,capture:true});
+}
+window.addEventListener('wheel',e=>{
+ if(reduced.matches||e.defaultPrevented||!e.cancelable||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||
+    Math.abs(e.deltaX)>=Math.abs(e.deltaY)||e.target.closest('dialog,#chat,textarea,select,input,video,[contenteditable]')||$('dialog[open]'))return stopGlide();
+ const dy=e.deltaY*(e.deltaMode===1?18:e.deltaMode===2?innerHeight:1);
+ // Leave the trackpad's own low-speed momentum intact.
+ if(Math.abs(dy)<36&&(!glide||glide.duration))return stopGlide();
+ const base=glide&&!glide.duration?glide.to:scrollY;
+ const target=limit(base+dy);
+ if(!glide&&target===base)return;
+ e.preventDefault();
+ glideTo(target);
+},{passive:false});
+document.addEventListener('click',e=>{
+ const link=e.target.closest('a[href^="#"]');
+ if(!link||!e.detail||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey||reduced.matches)return;
+ const el=document.getElementById(link.hash.slice(1));
+ if(!el||!(el.matches('section')||el===document.body))return;
+ e.preventDefault();
+ if(location.hash!==link.hash)history.pushState(null,'',link.hash);
+ goToSection(el);
+});
+let lastDepth=-1;
+function depth(){
+ const y=reduced.matches?0:Math.max(0,Math.min(scrollY,hero.offsetHeight));
+ if(lastDepth===y)return;
+ lastDepth=y;
+ for(const [key,rate] of [['sky',.17],['orbit',.09],['front',-.085],['back',.06]]){
+  hero.style.setProperty('--'+key+'-offset',(y*rate).toFixed(1)+'px');
+ }
+}
+hero.addEventListener('pointermove',e=>{
+ if(e.pointerType!=='mouse'||reduced.matches)return;
+ world.style.setProperty('--x',(e.clientX/innerWidth-.5)*19+'px');
+ world.style.setProperty('--y',(e.clientY/innerHeight-.5)*14+'px');
+});
+hero.addEventListener('pointerleave',()=>{
+ world.style.removeProperty('--x');world.style.removeProperty('--y');
+});
+// Elements remain readable if animation APIs are unavailable.
+const reveals=new IntersectionObserver(entries=>{
+ const groups=new Map();
+ for(const {target:el,isIntersecting,boundingClientRect:r} of entries){
+  if(!isIntersecting||!el.isConnected)continue;
+  reveals.unobserve(el);
+  if(reduced.matches||!el.animate||r.bottom<0||el.matches(':focus-within'))continue;
+  const group=el.parentElement;
+  const index=groups.get(group)||0;
+  groups.set(group,index+1);
+  const card=el.matches('.card,.service,.profile');
+  el.animate([{opacity:0,translate:card?'0 32px':'0 22px',scale:card?'.975':'1'},{opacity:1,translate:'0 0',scale:'1'}],
+   {duration:card?880:750,delay:Math.min(index,3)*78,easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'});
+ }
+},{rootMargin:'0px 0px -18px 0px'});
+$$('#mobile a').forEach((el,i)=>el.style.setProperty('--menu-delay',(45+32*i)+'ms'));
+reduced.addEventListener('change',()=>{
+ stopGlide();depth();
+ if(reduced.matches){
+  $$('.burst').forEach(el=>el.remove());
+  $$('.reveal,.card,#cred>*').forEach(el=>el.getAnimations().forEach(a=>a.cancel()));
+ }
+});
+function clickFeedback(e){
+ if(!e.detail||reduced.matches||e.target.closest('input,textarea,video,select,canvas,[contenteditable]'))return;
+ const button=e.target.closest('.btn,.round,.soft,.linkbtn,.filters button,.seg button,.social a,#wide a,#mobile a,.float,.pixel');
+ if(button?.animate&&button.isConnected){
+  button.animate([{scale:'.955'},{scale:'1.035',offset:.46},{scale:1}],{duration:340,easing:'cubic-bezier(.22,.8,.36,1)'});
+ }
+ const burst=document.createElement('div');
+ burst.className='burst';
+ burst.setAttribute('aria-hidden','true');
+ burst.style.left=e.clientX+'px';burst.style.top=e.clientY+'px';
+ for(let i=0;i<12;i++){
+  const ray=document.createElement('i');
+  ray.style.setProperty('--r',(i*30)+'deg');burst.append(ray);
+ }
+ // Paint above the dialog that this click just opened, in viewport coordinates.
+ if(burst.showPopover){
+  burst.popover='manual';document.body.append(burst);burst.showPopover();
+ }else ($('dialog[open]')||document.body).append(burst);
+ setTimeout(()=>burst.remove(),560);
 }
 const origin='https://hamoodh.online/work/';
 const release='https://github.com/iamhamoodh-ctrl/iamhamoodh-ctrl.github.io/releases/download/nextup-v3.2.0-beta.1/NextUp-3.2';
@@ -93,14 +231,16 @@ const more=$('#more');
 function showProjects(){
  const list=projects.filter(p=>filter==='all'||p.type.split(' ').includes(filter));
  $$('#filters button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.filter===filter));
+ $$('#recent .card').forEach(el=>reveals.unobserve(el));
  $('#recent').innerHTML=list.slice(0,expanded?list.length:6).map((p,i)=>`<article id="${p.anchor||p.id}" class="card" style="--lag:${i%3*70}ms">
  ${poster(p)}<div class="cardbody"><small>${p.platform}</small><h3><button data-details="${p.id}">${p.name}</button></h3><p>${tr(p.tag)}</p><div class="cardlinks"><button class="soft" data-details="${p.id}">${learn}</button>
  ${p.id==='fuelpass'?`<a class="linkbtn" href="${origin}FuelPass-1.0.apk" download>${icon('download')} ${download}</a>`:p.id==='nextup'?`<button class="linkbtn" data-details="nextup">${icon('download')} ${tr('Downloads|பதிவிறக்கங்கள்|බාගැනීම්')}</button>`:p.id==='calendar'?`<button class="linkbtn" data-marker>${tr(copy[3])}</button>`:`<button class="linkbtn" data-play="${p.id}">${icon('play')} ${film}</button>`}</div></div></article>`).join('');
+ $$('#recent .card').forEach(el=>reveals.observe(el));
  more.hidden=list.length<=6;
  more.innerHTML=expanded?tr('Show fewer|சுருக்குக|අඩුවෙන් පෙන්වන්න')+icon('up'):tr('View all projects|அனைத்து திட்டங்கள்|සියලු ව්‍යාපෘති')+' ('+list.length+')'+icon('down')
 }
 $('#filters').onclick=e=>{const b=e.target.closest('button');if(!b)return;filter=b.dataset.filter;expanded=false;showProjects()};
-more.onclick=()=>{expanded=!expanded;showProjects();if(!expanded)$('#work').scrollIntoView();else $('#recent article:nth-child(7)').scrollIntoView({block:'start'})};
+more.onclick=()=>{expanded=!expanded;showProjects();goToSection(expanded?$('#recent article:nth-child(7)'):$('#work'))};
 showProjects();
 const detail=$('#detail'),viewer=$('#viewer');
 function openDetail(p){
@@ -243,4 +383,6 @@ function route(){
  else if(id&&id!==location.hash.slice(1))document.getElementById(id)?.scrollIntoView();
 }
 addEventListener('hashchange',route);if(location.hash)route();
-if(motion)$$('.reveal').forEach(el=>{el.classList.add('wait');io.observe(el)});update(true);
+$$('.reveal,#cred>*').forEach(el=>reveals.observe(el));
+document.addEventListener('click',clickFeedback);
+update(true);
