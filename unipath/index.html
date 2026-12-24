@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://hamoodh.online/unipath/">
+<title>UniPath • Sri Lanka A/L Course Finder</title>
+<meta name="description" content="Find Sri Lankan state university courses by A/L stream, subject grades and Z-score. Compare UGC cutoffs across 25 districts and save your shortlist.">
+<meta property="og:title" content="UniPath • Find your university course">
+<meta property="og:description" content="Compare your A/L results with five years of Sri Lankan university cutoffs. Designed by Hamoodh.">
+<meta property="og:image" content="https://hamoodh.online/unipath/UniPath.jpg">
+<link rel="icon" href="mark.svg">
+<link rel="preload" href="jakarta.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" as="image" href="campus.webp">
+<link rel="stylesheet" href="style.css">
+<script defer src="data.js"></script>
+<script defer src="rules.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="wrap top">
+<a href="#finder" class="brand"><img src="mark.svg" alt="" width="44" height="41"><span>Uni<b>Path</b></span></a>
+<nav aria-label="Main navigation">
+<a href="#finder" data-tab="finder" class="active">Course Finder</a>
+<a href="#explore" data-tab="explore">Cutoff Explorer</a>
+<a href="#saved" data-tab="saved"><i data-i="bookmark"></i>Saved <span id="savedCounter" hidden></span></a>
+</nav>
+<button id="share" class="outline"><i data-i="share"></i>Share<span> site</span></button>
+</div></header>
+<main>
+<div id="finderView">
+<section class="hero"><div class="scenery"></div>
+<div class="wrap intro">
+<div class="country"><img src="flag.svg" alt="" width="28" height="15"> Sri Lanka <span></span> University admissions</div>
+<h1>Find your <em>course</em></h1>
+<p>See which university courses match your A/L results using five years of UGC Z-score cutoffs.</p>
+</div>
+</section>
+<div class="wrap formWrap">
+<form id="finderForm" class="panel" autocomplete="off" novalidate>
+<div class="cardhead">
+<h2><span class="tile"><i data-i="file"></i></span>Enter your A/L results</h2>
+<div class="tools">
+<button type="button" class="link" id="sample"><i data-i="flask"></i>Try example</button>
+<button type="button" class="link muted" id="clearResults"><i data-i="reset"></i>Reset</button>
+</div></div>
+<div class="grid3 fields">
+<div><label for="stream">A/L stream</label><div class="field"><i data-i="book"></i><select id="stream"></select></div></div>
+<div><div class="label"><label for="district">Admission district</label><button class="info" type="button" data-help="district" aria-label="Which district should I choose?"><i data-i="info"></i></button></div><div class="field"><i data-i="pin"></i><select id="district"></select></div></div>
+<div><div class="label"><label for="score">Z-score</label><button class="info" type="button" data-help="score" aria-label="About your Z-score"><i data-i="info"></i></button></div><div class="field"><i data-i="chart"></i><input id="score" type="text" inputmode="decimal" placeholder="e.g. 1.8542" maxlength="12" spellcheck="false"></div></div>
+</div>
+<div class="subjectLabel">Subjects &amp; grades</div>
+<div id="subjects" class="grid3"></div>
+<details class="extra" id="extra"><summary><i data-i="plus"></i><span>More A/L details</span><small>Common General Test &amp; attempt (optional)</small><i data-i="down"></i></summary>
+<div class="additional">
+<p>Enter your best Common General Test mark from your first three A/L attempts.</p>
+<div class="grid3">
+<div><label for="cgt">Common General Test (%)</label><input type="number" id="cgt" min="0" max="100" placeholder="e.g. 65" inputmode="numeric"></div>
+<div><label for="attempt">A/L attempt</label><select id="attempt"><option value="">Not specified</option><option value="1">First</option><option value="2">Second</option><option value="3">Third</option><option value="4">Fourth or later</option></select></div>
+</div>
+
+</div></details>
+<div id="error" role="alert" hidden></div>
+<div class="actionRow"><span><i data-i="lock"></i>Your results stay on this device</span>
+<button class="primary" type="submit"><i data-i="search"></i>Find courses</button></div>
+</form>
+<noscript>This finder needs JavaScript enabled to compare your results on your device.</noscript>
+</div>
+</div>
+<div class="wrap" id="output" hidden>
+<div class="pageTitle"><div><h2 id="title" tabindex="-1"></h2><p id="subTitle"></p></div><div id="pageTools"></div></div>
+<div id="notice"></div>
+<div id="filterBar">
+<div class="field search"><i data-i="search"></i><input type="search" id="query" aria-label="Search courses" placeholder="Course, university or Uni-Code"></div>
+<select id="area" aria-label="Study area"></select>
+<select id="uni" aria-label="University"></select>
+<select id="sort" aria-label="Sort courses"></select>
+</div>
+<div id="tabs"></div>
+<div id="cards"></div>
+<div id="more"></div>
+</div>
+<section class="wrap" id="homeBottom">
+<div class="quick">
+<button data-go="explore"><span class="tile mint"><i data-i="chart"></i></span><span><strong>Explore cutoffs</strong><small>Compare 2021–2025 scores</small></span><i data-i="right"></i></button>
+<button data-go="saved"><span class="tile lilac"><i data-i="bookmark"></i></span><span><strong>Saved courses</strong><small>Review your shortlist</small></span><i data-i="right"></i></button>
+<button data-help="quota"><span class="tile peach"><i data-i="pie"></i></span><span><strong>How quotas work</strong><small>Merit and district selection</small></span><i data-i="right"></i></button>
+</div>
+<section class="schools">
+<div class="cardhead"><h2>Explore 16 state universities</h2><a href="UniPath.jpg" class="link" download="UniPath.jpg">Download poster</a></div>
+<div class="logoGrid" id="universities"></div></section>
+</section>
+</main>
+<footer><div class="wrap"><div>Designed by <b>Hamoodh</b></div><div class="footerLinks"><button data-help="guide">How it works</button><button data-help="sources">UGC sources</button><button data-help="privacy">Privacy</button></div></div>
+<p class="wrap">Independent planning tool. Past cutoffs do not guarantee admission. Confirm all requirements with the University Grants Commission of Sri Lanka.</p></footer>
+<dialog id="modal" aria-labelledby="modalTitle"><div id="modalBody"></div></dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+</body></html>
