@@ -33,13 +33,13 @@ function fullUni(name){
  if(unis[name])return unis[name]
  return ['Eastern','South Eastern','Rajarata','Wayamba','Sabaragamuwa','Uva Wellassa'].includes(name)?name+' University of Sri Lanka':'University of '+name
 }
-const sortedList=(key,label)=>option('',label)+[...new Set(DATA.rows.map(r=>r[key]))].sort().map(v=>option(v,v)).join('')
+const sortedList=(rows,key,label)=>option('',label)+[...new Set(rows.map(r=>r[key]))].sort().map(v=>option(v,v)).join('')
 $('district').innerHTML=districts
 $('district').value='18'
 $('stream').innerHTML=options(streams)
-$('uni').innerHTML=sortedList('uni','All universities')
-$('area').innerHTML=sortedList('area','All study areas')
-let view='finder',profile=null,assessment=null,district=18,cutFilter='met',limit=12,toastTimer
+$('notice').insertAdjacentHTML('beforebegin','<div id="courseGroups" role="group" aria-label="Course group"></div>')
+let group='primary',browseStream=''
+let view='finder',profile=null,assessment=null,district=18,cutFilter='all',limit=12,toastTimer
 const savedKey='unipath.saved.1'
 let saved=[]
 const rowById=id=>DATA.rows.find(r=>r.id===Number(id))
@@ -57,9 +57,9 @@ function toast(message){
 function subjects(){
  const stream=$('stream').value
  $('subjects').innerHTML=preset[stream].split(' ').map((v,i)=>{
-  const available=choices[stream].split(' ')
-  if(stream==='O')available.sort((a,b)=>SUBJECTS[a].localeCompare(SUBJECTS[b]))
-  return `<fieldset><legend class="sr">Subject ${i+1} and grade</legend><select id="s${i}" aria-label="Subject ${i+1}">${option('','Choose subject')+available.map(x=>option(x,SUBJECTS[x])).join('')}</select>
+  const tech=stream==='E'||stream==='T',fixed=tech&&i<2
+  const available=tech?(fixed?[v]:choices[stream].split(' ').slice(2)):choices[stream].split(' ')
+  return `<fieldset><legend class="sr">Subject ${i+1} and grade</legend><select id="s${i}" aria-label="Subject ${i+1}" ${fixed?'disabled':''}>${(fixed?'':option('','Choose subject'))+available.map(x=>option(x,SUBJECTS[x])).join('')}</select>
    <div class="grades">${scores.map(x=>`<label><input type="radio" name="grade${i}" value="${x}"><span>${x}</span></label>`).join('')}</div></fieldset>`
  }).join('')
  preset[stream].split(' ').forEach((v,i)=>$('s'+i).value=v)
@@ -69,6 +69,7 @@ function invalidate(){
  $('error').hidden=true
  profile=null
  assessment=null
+ group='primary';cutFilter='all'
  if(view==='finder'){$('output').hidden=true;$('homeBottom').hidden=false}
 }
 $('finderForm').addEventListener('input',invalidate)
@@ -82,12 +83,12 @@ function clearForm(){
 }
 $('clearResults').onclick=()=>{clearForm();toast('Results cleared')}
 $('sample').onclick=()=>{
- clearForm()
+ invalidate();subjects()
  $('score').value='1.8542'
  ;['A','B','B'].forEach((v,i)=>document.querySelector(`[name=grade${i}][value=${v}]`).checked=true)
  $('cgt').value='65';$('attempt').value=1
  $('extra').open=true
- toast('Example loaded. You can change any result.')
+ toast(streams[$('stream').value]+' example loaded.')
 }
 function error(msg,field){
  $('error').textContent=msg
@@ -108,11 +109,8 @@ function readResults(){
  if(!$('cgt').validity.valid){$('extra').open=true;return error('Enter a Common General Test mark from 0 to 100, or leave it blank.',$('cgt'))}
  if(g.includes('F'))return error('Regular UGC entry requires at least an S in all three approved subjects in a single sitting. You can still use Cutoff Explorer to plan your next attempt.')
  if(+$('attempt').value>3)return error('The regular UGC route requires passing within three A/L attempts. Check your circumstances with UGC before applying.')
- if(stream==='A'&&!artsAllowed(s))return error('This Arts combination does not meet the subject basket checks. Review your three subjects and the UGC handbook, section 2.2.1.1.')
- if(['E','T'].includes(stream)&&(!s.includes('sf')||!s.includes(stream==='E'?'et':'bst')))return error('Select Science for Technology and your stream’s technology subject, or choose Other / mixed subjects.')
- if(stream==='B'&&(!s.includes('ch')||(!s.includes('bi')&&!s.includes('ag'))))return error('Check your Biological Science stream and subjects, or select Other / mixed subjects.')
- if(stream==='P'&&!s.some(x=>['cm','hm'].includes(x)))return error('Check your Physical Science subjects, or choose Other / mixed subjects.')
- if(stream==='C'&&s.filter(x=>['ac','bs','ec'].includes(x)).length<2)return error('Select at least two of Accounting, Economics and Business Studies, or choose Other / mixed subjects.')
+ const issue=combinationError(stream,s)
+ if(issue)return error(issue,$('s0'))
  return {stream,subjects:s,grades:g,ol:{},z:+z,cgt:raw===''?null:+raw,attempt:+$('attempt').value}
 }
 $('finderForm').onsubmit=e=>{
@@ -122,8 +120,8 @@ $('finderForm').onsubmit=e=>{
  if(!p)return
  profile=p;assessment=checks(p)
  district=+$('district').value
- cutFilter='met'
- if(!DATA.rows.some(r=>evaluateCourse(r,p,assessment).eligible&&statusFor(r)==='met'))cutFilter='all'
+ group='primary'
+ cutFilter='all'
  setupList()
  $('title').focus({preventScroll:true})
  $('output').scrollIntoView({behavior:'smooth'})
@@ -141,6 +139,7 @@ function navigate(){
  view=location.hash==='#explore'?'explore':location.hash==='#saved'?'saved':'finder'
  document.querySelectorAll('[data-tab]').forEach(a=>{const active=a.dataset.tab===view;a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})
  $('finderView').hidden=view!=='finder'
+ if(view==='explore')browseStream=profile?.stream||''
  if(view==='finder')district=+$('district').value
  else if(view==='saved'&&profile)district=+$('district').value
  $('output').hidden=view==='finder'&&!profile
@@ -148,13 +147,36 @@ function navigate(){
  if(!$('output').hidden)setupList()
  window.scrollTo({top:0,behavior:'instant'})
 }
+function candidates(){
+ if(view==='explore')return DATA.rows.filter(r=>!browseStream||routeFor(browseStream,ruleKey(r)))
+ const rows=view==='saved'?saved.map(rowById):DATA.rows
+ return scored()?rows.filter(r=>evaluateCourse(r,profile,assessment).eligible):rows
+}
+function scopedRows(rows=candidates()){
+ return view==='finder'?rows.filter(r=>assessment[ruleKey(r)].group===group):rows
+}
 function setupList(){
  $('output').hidden=false;$('homeBottom').hidden=true
  $('title').textContent={finder:'Your course matches',explore:'Cutoff Explorer',saved:'Saved courses'}[view]
- $('query').value='';$('area').value='';$('uni').value='';limit=12
+ const matches=candidates(),rows=scopedRows(matches)
+ $('query').value='';limit=12
+ $('uni').innerHTML=sortedList(rows,'uni','All universities')
+ $('area').innerHTML=sortedList(rows,'area','All study areas')
+ const groups=$('courseGroups')
+ groups.hidden=view!=='finder'
+ groups.innerHTML=view==='finder'?['primary','shared'].map(k=>{
+  const total=matches.filter(r=>assessment[ruleKey(r)].group===k).length
+  return `<button class="${k===group?'primary':'outline'}" data-group="${k}" aria-pressed="${k===group}">${k==='primary'?'My stream':'Shared courses'} · ${total}</button>`
+ }).join(''):''
+
  const sorts={high:'Highest cutoff',low:'Lowest cutoff',az:'Course name',uni:'University name'}
  $('sort').innerHTML=options(scored()?{match:'Best matches',gap:'Closest cutoff',...sorts}:view==='saved'?{saved:'Recently saved',...sorts}:sorts)
- $('pageTools').innerHTML=`${!scored()?'<select aria-label="Cutoff district" id="otherDistrict">'+districts+'</select>':''}${view==='finder'?'<button class="outline" data-action="edit">Edit results</button>':''}${view==='saved'&&saved.length>=2?'<button class="primary" data-action="compare">Compare</button>':''}${view!=='explore'?'<button class="iconBtn" data-action="print" aria-label="Print or save as PDF" title="Print or save as PDF">'+icon('print')+'</button>':''}`
+ $('pageTools').innerHTML=`${!scored()?'<select aria-label="Cutoff district" id="otherDistrict">'+districts+'</select>':''}${view==='finder'?'<button class="outline" data-action="edit">Edit results</button>':''}${view==='saved'&&matches.length>=2?'<button class="primary" data-action="compare">Compare</button>':''}${view!=='explore'?'<button class="iconBtn" data-action="print" aria-label="Print or save as PDF" title="Print or save as PDF">'+icon('print')+'</button>':''}`
+ if(view==='explore'){
+  $('pageTools').insertAdjacentHTML('afterbegin','<select aria-label="Browse by A/L stream" id="browseStream">'+option('','All streams')+options(streams)+'</select>')
+  $('browseStream').value=browseStream
+  $('browseStream').onchange=e=>{browseStream=e.target.value;setupList()}
+ }
  if($('otherDistrict')){
   $('otherDistrict').value=district
   $('otherDistrict').onchange=e=>{district=+e.target.value;limit=12;render()}
@@ -166,8 +188,7 @@ function searchText(r){
  return [r.course,r.uni,r.code,r.area,fullUni(r.uni),alias[r.code.slice(0,3)],r.uni==='Sri Jayewardenepura'?'japura sjp':r.uni==='Moratuwa'?'mora uom':''].join(' ').toLowerCase()
 }
 function listed(){
- let rows=view==='saved'?saved.map(rowById):DATA.rows.slice()
- if(view==='finder')rows=rows.filter(r=>evaluateCourse(r,profile,assessment).eligible)
+ const rows=scopedRows()
  const words=$('query').value.toLowerCase().trim().split(/\s+/)
  return rows.filter(r=>(!$('area').value||r.area===$('area').value)&&(!$('uni').value||r.uni===$('uni').value||($('uni').value==='Colombo'&&['UCSC','Sri Palee'].includes(r.uni))||($('uni').value==='Eastern'&&['Trincomalee','Swami Vipulananda'].includes(r.uni)))&&words.every(w=>searchText(r).includes(w)))
 }
@@ -192,25 +213,40 @@ function render(){
  if(haveScore){
   if(profile.cgt!==null&&profile.cgt<30)alerts.push('Registration requirement unmet. A Common General Test score of 30% or higher is required. Only a score from an allowed attempt counts. See the handbook for resit rules. The scores below are for comparison only.')
   if(!profile.attempt||profile.cgt===null)alerts.push('These comparisons assume three approved passes in one sitting within three attempts and at least 30% on the Common General Test. Confirm these under More A/L details.')
-  if(profile.stream==='O')alerts.push('Mixed subject check covers subject-based routes. Confirm your official stream and approved combination with UGC.')
+  if(isSaved){
+   const hidden=saved.length-candidates().length
+   if(hidden)alerts.push(hidden+' saved '+(hidden===1?'option is':'options are')+' outside these A/L matches. Reset your results to view all bookmarks.')
+  }
  }
  if(isSaved&&!saved.length){
   $('notice').innerHTML='';$('filterBar').hidden=true;$('tabs').innerHTML=''
   $('cards').innerHTML=empty('Start a shortlist','Tap the bookmark on any course to save it here. Save two or more to compare their cutoffs and requirements.','Explore cutoffs','explore','bookmark')
   $('more').innerHTML='';return
  }
- $('filterBar').hidden=false
- $('notice').innerHTML=alerts.map(a=>`<div class="warning">${a}</div>`).join('')+`<div class="hint">${finder?'These courses match the subject and grade checks you entered. Review any remaining conditions. Cutoffs are historical, and selection can change.':isSaved?'Only course bookmarks are stored in this browser. Review all entry rules before applying.':'Browse 255 Uni-Codes across 25 districts. Five codes have separate cutoff rows by stream. NQC means no qualified candidates.'} <button class="link" data-help="guide">How to read this</button></div>`
+ const summary=finder
+  ?(group==='primary'
+    ?'These '+streams[profile.stream]+' courses match your A/L subjects and grades.'
+    :'These courses also accept '+streams[profile.stream]+' students with your subjects and grades. See each course for its requirements.')+' Past cutoffs are a guide. Check O/L and test requirements separately.'
+  :isSaved?(haveScore?'Your saved A/L matches include both stream and shared courses.':'All bookmarks are shown. Enter your A/L results to filter them.')
+  :'Historical cutoffs for '+(streams[browseStream]||'all streams')+'. This view does not check subjects or grades. NQC means no qualified candidates.'
+ $('notice').innerHTML=alerts.map(a=>`<div class="warning">${a}</div>`).join('')+`<div class="hint">${summary} <button class="link" data-help="guide">How to read this</button></div>`
+ const hasOptions=scopedRows().length>0
+ $('filterBar').hidden=!hasOptions
+ if(!hasOptions){
+  $('tabs').innerHTML='';$('more').innerHTML=''
+  $('cards').innerHTML=isSaved?empty('No saved matches','Your bookmarks are still saved. Choose a course that matches these results.','Go to finder','finder','bookmark'):empty('No matches in this group','Check the other course group or review your subjects and grades.','Edit results','edit','search')
+  return
+ }
  const rows=listed()
  let shown=rows
  if(finder){
-  const cats={met:'Met 2025 cutoff',below:'Below cutoff',na:'No cutoff',all:'All matches'}
+  const cats={all:'All in group',met:'Met 2025 cutoff',below:'Below cutoff',na:'No cutoff'}
   const subsets=Object.fromEntries(Object.keys(cats).map(k=>[k,k==='all'?rows:rows.filter(r=>statusFor(r)===k)]))
   $('tabs').innerHTML=Object.entries(cats).map(([k,n])=>`<button data-filter="${k}" aria-pressed="${cutFilter===k}">${n} · ${subsets[k].length}</button>`).join('')
   shown=subsets[cutFilter]
  }else $('tabs').innerHTML=`<small>${rows.length} ${isSaved?'saved':'course'} ${rows.length===1?'option':'options'}</small>`
  sortRows(shown)
- $('cards').innerHTML=shown.length?shown.slice(0,limit).map(card).join(''):empty(rows.length?'No courses in this group':'No matching courses',rows.length?'You can still review the other cutoff groups, including courses without a published score.':'Try a different subject area, university or course name.',rows.length?'See all matches':'Clear filters','clear','search')
+ $('cards').innerHTML=shown.length?shown.slice(0,limit).map(card).join(''):empty(rows.length?'No courses in this group':'No matching courses',rows.length?'You can still review the other cutoff groups, including courses without a published score.':'Try a different subject area, university or course name.',rows.length?'See all in group':'Clear filters','clear','search')
  $('more').innerHTML=shown.length>limit?`<button class="outline" data-action="more">Show more (${limit} of ${shown.length})</button>`:''
 }
 function empty(head,msg,button,action,symbol){
@@ -224,7 +260,7 @@ function showHistory(r){
 }
 function statusTags(r){
  const check=scored()?evaluateCourse(r,profile,assessment):null
- return `<div class="metaRow"><span class="tag">${r.code}</span>${check?`<span class="tag ${statusFor(r)}">${{met:'Met 2025 cutoff',below:'Below 2025 cutoff',na:'No 2025 cutoff'}[statusFor(r)]}</span>`:''}${check?.unmet.length?'<span class="tag below">Entry criteria unmet</span>':check?.pending.length?'<span class="tag blue">Check requirements</span>':r.tag.includes('A')?'<span class="tag">Aptitude test</span>':''}${r.tag.includes('M')?'<span class="tag">Island merit</span>':''}</div>`
+ return `<div class="metaRow"><span class="tag">${r.code}</span>${check?.rule.group==='shared'?'<span class="tag blue">Shared course</span>':''}${check?`<span class="tag ${statusFor(r)}">${{met:'Met 2025 cutoff',below:'Below 2025 cutoff',na:'No 2025 cutoff'}[statusFor(r)]}</span>`:''}${check?.unmet.length?'<span class="tag below">Entry criteria unmet</span>':check?.pending.length?'<span class="tag blue">Check requirements</span>':r.tag.includes('A')?'<span class="tag">Aptitude test</span>':''}${r.tag.includes('M')?'<span class="tag">Island merit</span>':''}</div>`
 }
 function saveButton(r){
  const on=saved.includes(r.id)
@@ -272,7 +308,7 @@ const quotaDistricts=[5,8,9,10,11,12,13,14,15,16,17,19,20,21,22,24]
 function help(k){
  const topics={
  guide:['How matching works',`<p>Choose the stream and admission district on your application. Enter your official Z-score and three A/L subjects with grades. The finder uses the 2025/26 UGC handbook and normal intake tables.</p>${general}
- <h3>Subject eligibility</h3><p>Each option has a course and university code. UniPath checks your subjects and grades against the course rules. Separate rows show different stream cutoffs for the same code.</p>
+ <h3>Subject eligibility</h3><p>My stream shows the UGC courses listed under your stream. The shared list shows additional options open to your stream. Both groups check subjects and grades. Separate intakes use the cutoff for your stream. Cutoff Explorer lets you browse without entering grades.</p>
  <h3>Past cutoffs</h3><p>Green means you reached a previous cutoff. Amber means you were below it. Years refer to A/L exams, so 2025 is the 2025/26 intake. NQC means no qualified candidates in that table cell. A dash means no comparable entry. Neither counts as zero.</p>
  <p>Your order of preferences, available seats and other applicants affect selection. Include courses you want and qualify for even if your Z-score is below last year’s cutoff.</p>${otherCheck}<div class="pair">${handbook(15)}<button class="link" data-help="quota">How quotas work</button></div>`],
  sources:['Official UGC sources',`<p>The course finder uses the Sri Lankan University Grants Commission’s local normal intake rules for 2025/26. The tables below are indexed by A/L exam year.</p><div class="sources">
@@ -333,7 +369,7 @@ function details(r){
  <button class="primary" data-save="${r.id}">${icon('bookmark')}${saved.includes(r.id)?'Remove from saved':'Save course'}</button>`)
 }
 function compare(){
- const rows=saved.map(rowById),p=profile||{stream:'O',subjects:[],grades:[],ol:{}},rules=checks(p)
+ const rows=candidates(),p=profile||{stream:'O',subjects:[],grades:[],ol:{}},rules=checks(p)
  const line=(n,fn)=>`<tr><td>${n}</td>${rows.map(r=>'<td>'+fn(r)+'</td>').join('')}</tr>`
  dialog('Compare saved courses',`<p>${zone()} · Cutoffs by A/L exam year${profile?' · Your Z-score '+profile.z.toFixed(4):''}</p>
  <div class="tableWrap" tabindex="0"><table><tbody>
@@ -373,6 +409,11 @@ document.addEventListener('click',e=>{
  return
  }
  if(go){$('modal').close();location.hash=go;return}
+ if(b.dataset.group&&view==='finder'){
+  group=b.dataset.group;cutFilter='all';setupList()
+  $('courseGroups').querySelector('[aria-pressed=true]').focus({preventScroll:true})
+  return
+ }
  if(filter){cutFilter=filter;limit=12;render();return}
  switch(action){
  case 'edit':$('finderForm').scrollIntoView({behavior:'smooth'});break
@@ -380,6 +421,7 @@ document.addEventListener('click',e=>{
  case 'more':limit+=12;render();break
  case 'compare':compare();break
  case 'clear':cutFilter='all';setupList();break
+ case 'finder':location.hash='finder';break
  case 'explore':location.hash='explore';break
  case 'print':{
   const prev=limit
