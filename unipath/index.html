@@ -17,8 +17,22 @@
 <link rel="preload" as="image" href="campus.webp">
 <link rel="stylesheet" href="style.css">
 <script defer src="data.js"></script>
-<script defer src="rules.js"></script>
-<script defer src="app.js"></script>
+<script defer src="rules.js?v=20261226-6"></script>
+<script defer src="app.js?v=20261226-6"></script>
+<style>
+#courseGroups{display:flex;gap:10px;flex-wrap:wrap}
+#courseGroups button{font-weight:700;min-height:46px}
+#subjects select:disabled{background:var(--pale);opacity:1;color:var(--ink);-webkit-text-fill-color:var(--ink);cursor:default;padding-right:10px}
+#pageTools{flex-wrap:wrap}
+#pageTools select{min-width:0}
+@media(max-width:600px){
+ #courseGroups{display:grid;grid-template-columns:1fr 1.3fr;gap:7px}
+ #courseGroups button{font-size:.85rem;padding:7px 5px;line-height:1.4}
+ #pageTools:has(#browseStream){display:grid;grid-template-columns:1.25fr 1fr;width:100%}
+ #pageTools select{max-width:100%}
+}
+@media print{#courseGroups button[aria-pressed=false]{display:none}}
+</style>
 </head>
 <body>
 <header><div class="wrap top">
