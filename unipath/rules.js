@@ -4,14 +4,14 @@ const SUBJECTS={
  cm:'Combined Mathematics', ph:'Physics', ch:'Chemistry', hm:'Higher Mathematics', ma:'Mathematics', it:'ICT', bi:'Biology', ag:'Agricultural Science', ft:'Food Technology', at:'Agro Technology', bt:'Bio-Resource Technology',
  ac:'Accounting',bs:'Business Studies',ec:'Economics',st:'Business Statistics',ge:'Geography',hi:'History',po:'Political Science',lo:'Logic & Scientific Method',me:'Communication & Media Studies',he:'Home Economics',et:'Engineering Technology',bst:'Biosystems Technology',sf:'Science for Technology',cv:'Civil Technology',el:'Electrical, Electronic & IT',mt:'Mechanical Technology',
  bu:'Buddhism',hin:'Hinduism',cr:'Christianity',is:'Islam',bc:'Buddhist Civilization',hc:'Hindu Civilization',cc:'Christian Civilization',ic:'Islamic Civilization',gr:'Greek & Roman Civilization',ar:'Art',mu:'Music',da:'Dance',dr:'Drama & Theatre',
- sn:'Sinhala',ta:'Tamil',en:'English',ab:'Arabic',pa:'Pali',sa:'Sanskrit',cn:'Chinese',fr:'French',de:'German',hd:'Hindi',jp:'Japanese',ko:'Korean',ru:'Russian'
+ sn:'Sinhala',ta:'Tamil',en:'English',ab:'Arabic',pa:'Pali',sa:'Sanskrit',cn:'Chinese',fr:'French',de:'German',hd:'Hindi',jp:'Japanese',ko:'Korean',ru:'Russian',ml:'Malay'
 }
-const streams={P:'Physical Science',B:'Biological Science',C:'Commerce',A:'Arts',E:'Engineering Technology',T:'Biosystems Technology',O:'Other / mixed subjects'}
-const preset={P:'cm ph ch',B:'bi ch ph',C:'ac bs ec',A:'ec ge po',E:'et sf it',T:'bst sf it',O:'  '}
+const streams={P:'Physical Science',B:'Biological Science',C:'Commerce',A:'Arts',E:'Engineering Technology',T:'Biosystems Technology'}
+const preset={P:'cm ph ch',B:'bi ch ph',C:'ac bs ec',A:'ec ge po',E:'et sf it',T:'bst sf it'}
 const choices={
  P:'cm ph ch it hm ma bi ag',B:'bi ch ph ag ma cm hm ft at bt',C:'ac bs ec st it ag ge de cm ma hi po en lo fr ph ko',
- A:'ec ge po hi lo he me it ac st ag ma cm ar mu da dr sn ta en ab pa sa cn fr de hd jp ko ru bu hin cr is bc hc cc ic gr cv el mt at ft bt',
- E:'et sf it ec ge he en me ar bs ag ac ma',T:'bst sf it ec ge he en me ar bs ag ac ma',O:Object.keys(SUBJECTS).join(' ')
+ A:'ec ge po hi lo he me it ac st ag ma cm ar mu da dr sn ta en ab pa sa cn fr de hd jp ko ru ml bu hin cr is bc hc cc ic gr cv el mt at ft bt',
+ E:'et sf it ec ge he en me ar bs ag ac ma',T:'bst sf it ec ge he en me ar bs ag ac ma'
 }
 const OL={en:'English',ma:'Mathematics',sc:'Science',sn:'Sinhala',ta:'Tamil'}
 const grade=g=>({A:5,B:4,C:3,S:2,F:1}[g]||0)
@@ -19,17 +19,53 @@ const inList=(list,s)=>list.split(' ').includes(s)
 function artsAllowed(s){
  const count=list=>s.filter(x=>inList(list,x)).length
  const rel=count('bu hin cr is bc hc cc ic gr'),art=count('ar mu da dr')
- const lang=count('sn ta en ab pa sa cn fr de hd jp ko ru'),nat=count('sn ta en'),classic=count('ab sa pa')
+ const lang=count('sn ta en ab pa sa cn fr de hd jp ko ru ml'),nat=count('sn ta en'),classic=count('ab sa pa')
  if(count('cv el mt at ft bt')>1||count('ma ag cm')>1||count('ac st')>1||rel>2||art>2||['bu bc','hin hc','cr cc','is ic'].some(p=>count(p)>1))return false
  return lang===3 ? nat>=1 && nat+classic===3 : lang===2 || lang+rel+art<3
 }
+// UGC 2025/26 §2.1 and §2.2.1–7. Each row is assigned to its own intake.
+// 'shared' follows the additional course lists at the end of each stream.
+// A listed route still requires the course-specific subjects and grades.
+const primary={
+ P:'8 9 10 57 13 12 15 59 60 108 117 119 136 143',
+ B:'1 2 3 39 4 93 94 95 5 35 32 33 36 6 7 50 37 51 52 53 54 58 62 55 86 87 67 73 88 115 116 118 129 130 138 83',
+ C:'16 28 17 18 22A 77 127 133',
+ A:'19 20 41 21A 29 31 63 84 105 112 128 68 69 71 85 72 70',
+ E:'102 104',T:'103 104'
+}
+const technologyExtras='22B 26 31 38 82 141 81 34 24 75 79 100 101 105 114 132 134 137 96'
+const shared={
+ P:'11 23 24 34 25 22B 14 26 27B 30 31 38 56 64 65 66 54 75 76 81 82 141 79 90 91 92 96 97 99 100 106 107A 109 111 113 114 118 132 134 135 137 139 142',
+ B:'25 23 24 34 22B 26 27A 30 31 38 64 65 66 75 76 79 81 82 141 90 91 92 96 97 100 101 106 107A 111 114 132 134 135 137 139 142',
+ C:'25 21B 11 26 23 24 34 30 31 38 56 66 75 79 81 82 141 90 91 92 96 97 100 101 107B 109 110 113 114 131 132 134 137',
+ A:'25 23 24 34 22B 11 26 30 38 79 75 81 82 141 91 92 96 97 98 100 101 110 111 113 114 131 132 134 137 142',
+ E:technologyExtras,T:technologyExtras
+}
+const routes=Object.fromEntries(Object.keys(streams).map(t=>[t,new Map([
+ ...primary[t].split(' ').map(k=>[k,'primary']),
+ ...shared[t].split(' ').map(k=>[k,'shared'])
+])]))
+function routeFor(stream,key){
+ return Object.hasOwn(routes,stream)?routes[stream].get(String(key)):undefined
+}
+function combinationError(t,s){
+ if(!Object.hasOwn(streams,t))return 'Choose your A/L stream.'
+ if(s.length!==3||new Set(s).size!==3||!s.every(x=>x&&inList(choices[t],x)))return 'Choose three different subjects from your A/L stream.'
+ const has=x=>s.includes(x)
+ if(t==='A'&&!artsAllowed(s))return 'Check your Arts subject combination against the basket rules in section 2.2.1.1 of the UGC handbook.'
+ if(t==='C'&&s.filter(x=>inList('ac bs ec',x)).length<2)return 'Commerce requires at least two of Accounting, Economics and Business Studies.'
+ if(t==='B'&&!(has('ch')&&(has('bi')||has('ag')&&(has('ph')||has('ma')))))return 'Check your Biological Science combination. Select Chemistry with Biology, or Chemistry and Agricultural Science with Physics or Mathematics.'
+ if(t==='P'&&!has('cm')&&!(has('hm')&&(has('ph')||has('ch'))))return 'Check your Physical Science combination. Select Combined Mathematics, or Higher Mathematics with Physics or Chemistry.'
+ if((t==='E'||t==='T')&&(!has('sf')||!has(t==='E'?'et':'bst')))return 'Choose '+streams[t]+', Science for Technology and one approved third subject.'
+ return ''
+}
 function checks(profile){
- const {stream:t,subjects:s,grades:g,ol}=profile
+ const {stream:t,subjects:s,grades:g}=profile
+ const valid=!combinationError(t,s)&&g.length===3&&g.every(v=>grade(v)>=grade('S'))&&!(profile.attempt>3)
  const has=(code,min='S')=>s.some((v,i)=>v===code&&grade(g[i])>=grade(min))
- const count=(list,min='S')=>list.split(' ').filter(x=>has(x,min)).length
+ const count=(list,min='S')=>s.filter((x,i)=>inList(list,x)&&grade(g[i])>=grade(min)).length
  const any=(list,min)=>count(list,min)>0
  const all=list=>count(list)===3
- const exact=all
  const science=all('ph bi ch'),eng=all('cm ph ch'),phys=any('cm hm')&&any('ch ph')
  const bio=has('bi')&&has('ch'),bios=bio&&any('ag hm ma cm ph'),cbp=phys&&all('ag cm bi hm ch ph')
  const maths=any('cm hm ph','C'),computing=maths&&all('cm hm ma ph ch it')
@@ -40,7 +76,10 @@ function checks(profile){
  const tech='ec ge he en me it ar bs ag ac ma'
  const rules={}
  function add(keys,passes,text,extra='',note=''){
-  for(const key of String(keys).split(' '))rules[key]={passes,text,extra,note}
+  for(const key of String(keys).split(' ')){
+   const group=routeFor(t,key)
+   rules[key]={group,passes:valid&&!!group&&!!passes,text,extra,note}
+  }
  }
  const p='Pass Biology, Chemistry and Physics.',e='Pass Combined Mathematics, Physics and Chemistry.',any3='Pass any three approved A/L subjects.',cs='A C or higher in Combined Mathematics, Higher Mathematics or Physics, with two other passes from those subjects, Mathematics, Chemistry or ICT.'
  add(1,science&&creds>=2,'Biology, Chemistry and Physics with at least two Cs and one S.')
@@ -66,7 +105,7 @@ function checks(profile){
  add(119,maths&&has('ph')&&any('cm hm')&&all('cm hm ph ch it'),'Physics with Combined or Higher Mathematics and one more of Chemistry, ICT or the other mathematics subject. A C is needed in Physics or Combined or Higher Mathematics.')
  add(136,maths&&all('cm hm ph ch it'),'At least one C in Combined Mathematics, Higher Mathematics or Physics and two more passes from those subjects, Chemistry or ICT.','enC')
  add('16 17 18 28',com,'At least two of Accounting, Business Studies and Economics with an approved third subject.','','Some specialisations require Accounting.')
- add('22A',t==='C','Three passes in the Commerce stream.')
+ add('22A',t==='C','Three passes in the Commerce stream. This is the Commerce allocation for Management Studies (TV).')
  add('22B',true,any3)
  add(77,commerce&&all('ac bs ec it cm lo st ph'),'At least two of Accounting, Business Studies and Economics. The third can also be ICT, Combined Mathematics, Logic, Business Statistics or Physics.')
  add(127,has('ac')&&any('ec bs')&&any('st it'),'Accounting with Economics or Business Studies and either Business Statistics or ICT.')
@@ -77,7 +116,7 @@ function checks(profile){
  add('19 112 21A',arts,'Three passes in an approved Arts subject combination.')
  add('21B',t==='C','Three passes in the Commerce stream.')
  add(128,arts,'Three passes in an approved Arts subject combination.','maC')
- add('20 41',arts&&count('sn ta en ab pa sa cn fr de hd jp ko ru')<=2&&count('bu hin cr is bc hc cc ic gr')<=1&&count('ac st ec')<=1,'Arts combination with at most two languages, one religion or civilization, one technology and one of Accounting, Business Statistics or Economics.','enS')
+ add('20 41',arts&&count('sn ta en ab pa sa cn fr de hd jp ko ru ml')<=2&&count('bu hin cr is bc hc cc ic gr')<=1&&count('ac st ec')<=1,'Arts combination with at most two languages, one religion or civilization, one technology and one of Accounting, Business Statistics or Economics.','enS')
  add(29,any('sn ta en','C'),'A C or higher in Sinhala, Tamil or English with two other passes.','enC')
  add(63,any('is ic'),'Pass Islam or Islamic Civilization and two other subjects.')
  add(84,has('ab'),'Pass Arabic and two other subjects.')
@@ -120,14 +159,15 @@ function ruleKey(r){
  return ({65:'107A',66:'107B',164:'22A',165:'22A',166:'22B',167:'22B',175:'27A',177:'27B',225:'21A',226:'21B'})[r.id]||+r.code.slice(0,3)
 }
 function evaluateCourse(row,profile,rules){
- const rule=rules[ruleKey(row)]
+ const rule=rules[ruleKey(row)]||{passes:false,text:'Confirm this course with the UGC.',extra:'',note:''}
  const unmet=[],pending=[],other=[]
- if(!rule.passes)unmet.push('A/L subject or grade requirement')
+ if(!rule.group)unmet.push('A/L stream')
+ else if(!rule.passes)unmet.push('A/L subject or grade requirement')
  for(const item of rule.extra.split(' ').filter(Boolean)){
   const alts=item.split('/'),message='O/L '+alts.map(a=>OL[a.slice(0,2)]+' '+a[2]).join(' or ')
   other.push(message)
-  if(alts.some(a=>grade(profile.ol[a.slice(0,2)])>=grade(a[2])))continue
-  if(alts.some(a=>!profile.ol[a.slice(0,2)]))pending.push(message)
+  if(alts.some(a=>grade(profile.ol?.[a.slice(0,2)])>=grade(a[2])))continue
+  if(alts.some(a=>!profile.ol?.[a.slice(0,2)]))pending.push(message)
   else unmet.push(message)
  }
  if(row.tag.includes('A')){pending.push('Aptitude or practical test');other.push('Pass the aptitude or practical test')}
